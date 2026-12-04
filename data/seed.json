@@ -1,0 +1,970 @@
+{
+  "version": 1,
+  "settings": {
+    "siteName": "UDFN Basketball",
+    "slogan": "Every Player Has A Road To The Top",
+    "signature": "Compete. Culture. Community.",
+    "email": "udfn.basketball@gmail.com",
+    "instagram": "https://www.instagram.com/udfn_basketball/",
+    "instagramHandle": "@udfn_basketball",
+    "youtube": "https://www.youtube.com/@UDFN_BASKETBALL",
+    "youtubeHandle": "@UDFN_BASKETBALL",
+    "ticketTailorWidgetUrl": "https://www.tickettailor.com/all-tickets/udfnbasketball/?ref=website_widget&show_search_filter=true&show_date_filter=true&show_sort=true",
+    "ticketTailorFallbackUrl": "https://www.tickettailor.com/all-tickets/udfnbasketball/?ref=website_widget&show_search_filter=true&show_date_filter=true&show_sort=true",
+    "featuredTrailerId": "undisputed-03"
+  },
+  "properties": [
+    {
+      "slug": "the-league",
+      "name": "The League",
+      "tagline": "Get Discovered. Warm Your Name.",
+      "short": "Get discovered.",
+      "intro": "The League is UDFN's entry point: an event for newer players to get discovered and start their road to the top.",
+      "image": "/images/photos/undisputed-03-drive-2.jpg",
+      "imagePosition": "55% 40%",
+      "eventType": "The League",
+      "order": 1,
+      "stage": "Discover & Develop"
+    },
+    {
+      "slug": "city-tours",
+      "name": "City Tours",
+      "tagline": "Represent Your City.",
+      "short": "Represent your city.",
+      "intro": "City Tours puts UDFN up against different cities and other 1v1 platforms. Players step up to represent their city.",
+      "image": "/images/photos/crowd-hype.jpg",
+      "imagePosition": "50% 40%",
+      "eventType": "City Tours",
+      "order": 2,
+      "stage": "Elite Competition"
+    },
+    {
+      "slug": "undisputed",
+      "name": "Undisputed",
+      "tagline": "Face London's Best.",
+      "short": "Face London's best.",
+      "intro": "Undisputed is the event where the best players in London play.",
+      "image": "/images/photos/undisputed-03-drive.jpg",
+      "imagePosition": "45% 35%",
+      "eventType": "Undisputed",
+      "order": 3,
+      "stage": "Elite Competition",
+      "trailerId": "undisputed-03"
+    },
+    {
+      "slug": "sfas",
+      "name": "Search For A Star",
+      "shortName": "SFAS",
+      "tagline": "UK vs the World.",
+      "short": "UK vs the World.",
+      "intro": "Search For A Star is the pinnacle of UDFN, where UK players test their skill against the best 1v1 players in the world.",
+      "image": "/images/photos/sfas-vol2-portrait.jpg",
+      "imagePosition": "50% 25%",
+      "eventType": "SFAS",
+      "order": 4,
+      "stage": "The Pinnacle"
+    }
+  ],
+  "events": [
+    {
+      "id": "hunting-grounds",
+      "slug": "hunting-grounds",
+      "property": "sfas",
+      "title": "Search For A Star: Hunting Grounds",
+      "kicker": "The Road to SFAS Vol. 3",
+      "date": "2026-12-20",
+      "time": "2:00 PM – 5:00 PM",
+      "venue": "UEL Sportsdocks",
+      "entry": "free",
+      "priceLabel": "Free entry",
+      "ctaLabel": "Reserve a free ticket",
+      "bookingUrl": "https://www.tickettailor.com/events/udfnbasketball/2568697",
+      "summary": "An SFAS event on the road to Search For A Star Vol. 3.",
+      "image": "/images/events/hunting-grounds-poster.jpg",
+      "schedule": "/images/events/hunting-grounds-schedule.jpg",
+      "matchups": [],
+      "matchupsComplete": false,
+      "status": "draft",
+      "publishedAt": null
+    }
+  ],
+  "players": [
+    {
+      "slug": "jordan",
+      "name": "Jordan",
+      "eligible": true,
+      "excluded": false,
+      "sheetColour": "FF00FF00",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "Jordan.jpg",
+      "portraitStatus": "missing",
+      "videos": []
+    },
+    {
+      "slug": "mo",
+      "name": "Mo",
+      "eligible": true,
+      "excluded": false,
+      "sheetColour": "FF00FF00",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "Mo.jpg",
+      "portraitStatus": "missing",
+      "videos": []
+    },
+    {
+      "slug": "jai",
+      "name": "Jai",
+      "eligible": true,
+      "excluded": false,
+      "sheetColour": "FF00FF00",
+      "portrait": "/images/players/jai.jpg",
+      "portraitCandidate": "",
+      "portraitFile": "Jai.JPG",
+      "portraitStatus": "confirmed",
+      "videos": []
+    },
+    {
+      "slug": "lanrehoopz",
+      "name": "Lanrehoopz",
+      "eligible": true,
+      "excluded": false,
+      "sheetColour": "FF00FF00",
+      "portrait": "",
+      "portraitCandidate": "/images/players/lanre.jpg",
+      "portraitFile": "Lanre.jpg",
+      "portraitStatus": "pending",
+      "videos": []
+    },
+    {
+      "slug": "shaq",
+      "name": "Shaq",
+      "eligible": true,
+      "excluded": false,
+      "sheetColour": "FF00FF00",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "Shaq.jpg",
+      "portraitStatus": "missing",
+      "videos": []
+    },
+    {
+      "slug": "emmy",
+      "name": "Emmy",
+      "eligible": true,
+      "excluded": false,
+      "sheetColour": "FF00FF00",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "Emmy.jpg",
+      "portraitStatus": "missing",
+      "videos": []
+    },
+    {
+      "slug": "hesi",
+      "name": "Hesi",
+      "eligible": true,
+      "excluded": false,
+      "sheetColour": "FF00FF00",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "Hesi.jpg",
+      "portraitStatus": "missing",
+      "videos": []
+    },
+    {
+      "slug": "ongu",
+      "name": "Ongu",
+      "eligible": true,
+      "excluded": false,
+      "sheetColour": "FF00FF00",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "Ongu.jpg",
+      "portraitStatus": "missing",
+      "videos": []
+    },
+    {
+      "slug": "bode",
+      "name": "Bode",
+      "eligible": true,
+      "excluded": false,
+      "sheetColour": "FF00FF00",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "Bode.jpg",
+      "portraitStatus": "missing",
+      "videos": []
+    },
+    {
+      "slug": "louis-norton",
+      "name": "Louis Norton",
+      "eligible": true,
+      "excluded": false,
+      "sheetColour": "FF00FF00",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "Louis.jpg",
+      "portraitStatus": "missing",
+      "videos": []
+    },
+    {
+      "slug": "dolapo",
+      "name": "Dolapo",
+      "eligible": true,
+      "excluded": true,
+      "sheetColour": "FF00FF00",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "ty",
+      "name": "Ty",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFFFF00",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "antonio",
+      "name": "Antonio",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "benjy",
+      "name": "Benjy",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "bino",
+      "name": "Bino",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "ceematz",
+      "name": "Ceematz",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "damarni",
+      "name": "Damarni",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "destiny",
+      "name": "Destiny",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "jake",
+      "name": "Jake",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "kervy",
+      "name": "Kervy",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFFFF00",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "lebron",
+      "name": "Lebron",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "leron",
+      "name": "Leron",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "mayo",
+      "name": "Mayo",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "moon",
+      "name": "Moon",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "nas",
+      "name": "Nas",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "nes",
+      "name": "Nes",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "noah",
+      "name": "Noah",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "pep",
+      "name": "Pep",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "reece",
+      "name": "Reece",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "seb",
+      "name": "Seb",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "skoob",
+      "name": "Skoob",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "splashy",
+      "name": "Splashy",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "taffa",
+      "name": "Taffa",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "taiwo",
+      "name": "Taiwo",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "victor",
+      "name": "Victor",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFFFF00",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "ope",
+      "name": "Ope",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFFF0000",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    },
+    {
+      "slug": "total-all-players",
+      "name": "TOTAL (ALL PLAYERS)",
+      "eligible": false,
+      "excluded": false,
+      "sheetColour": "FFE2E8F0",
+      "portrait": "",
+      "portraitCandidate": "",
+      "portraitFile": "",
+      "portraitStatus": "none",
+      "videos": []
+    }
+  ],
+  "matches": [
+    {
+      "id": "m001",
+      "order": 1,
+      "winner": "jordan",
+      "loser": "lebron",
+      "score": "24-13",
+      "eventType": "The League"
+    },
+    {
+      "id": "m002",
+      "order": 2,
+      "winner": "jordan",
+      "loser": "reece",
+      "score": "24-10",
+      "eventType": "The League"
+    },
+    {
+      "id": "m003",
+      "order": 3,
+      "winner": "jordan",
+      "loser": "jake",
+      "score": "21-15",
+      "eventType": "The League"
+    },
+    {
+      "id": "m004",
+      "order": 4,
+      "winner": "jordan",
+      "loser": "mo",
+      "score": "21-13",
+      "eventType": "The League"
+    },
+    {
+      "id": "m005",
+      "order": 5,
+      "winner": "jordan",
+      "loser": "seb",
+      "score": "21-12",
+      "eventType": "The League"
+    },
+    {
+      "id": "m006",
+      "order": 6,
+      "winner": "jordan",
+      "loser": "dolapo",
+      "score": "21-7",
+      "eventType": "The League"
+    },
+    {
+      "id": "m007",
+      "order": 7,
+      "winner": "reece",
+      "loser": "lebron",
+      "score": "24-17",
+      "eventType": "The League"
+    },
+    {
+      "id": "m008",
+      "order": 8,
+      "winner": "jordan",
+      "loser": "ty",
+      "score": "21-11",
+      "eventType": "The League"
+    },
+    {
+      "id": "m009",
+      "order": 9,
+      "winner": "lanrehoopz",
+      "loser": "ty",
+      "score": "21-11",
+      "eventType": "The League"
+    },
+    {
+      "id": "m010",
+      "order": 10,
+      "winner": "jordan",
+      "loser": "lanrehoopz",
+      "score": "20-8",
+      "eventType": "The League"
+    },
+    {
+      "id": "m011",
+      "order": 11,
+      "winner": "jordan",
+      "loser": "ceematz",
+      "score": "22-12",
+      "eventType": "The League"
+    },
+    {
+      "id": "m012",
+      "order": 12,
+      "winner": "moon",
+      "loser": "jordan",
+      "score": "30-16",
+      "eventType": "SFAS"
+    },
+    {
+      "id": "m013",
+      "order": 13,
+      "winner": "jordan",
+      "loser": "emmy",
+      "score": "30-12",
+      "eventType": "Undisputed"
+    },
+    {
+      "id": "m014",
+      "order": 14,
+      "winner": "mo",
+      "loser": "antonio",
+      "score": "24-18",
+      "eventType": "Undisputed"
+    },
+    {
+      "id": "m015",
+      "order": 15,
+      "winner": "mo",
+      "loser": "hesi",
+      "score": "21-5",
+      "eventType": "The League"
+    },
+    {
+      "id": "m016",
+      "order": 16,
+      "winner": "mo",
+      "loser": "mayo",
+      "score": "21-14",
+      "eventType": "The League"
+    },
+    {
+      "id": "m017",
+      "order": 17,
+      "winner": "mo",
+      "loser": "jake",
+      "score": "21-15",
+      "eventType": "The League"
+    },
+    {
+      "id": "m018",
+      "order": 18,
+      "winner": "nes",
+      "loser": "mo",
+      "score": "30-19",
+      "eventType": "Undisputed"
+    },
+    {
+      "id": "m019",
+      "order": 19,
+      "winner": "mo",
+      "loser": "bino",
+      "score": "30-19",
+      "eventType": "SFAS"
+    },
+    {
+      "id": "m020",
+      "order": 20,
+      "winner": "victor",
+      "loser": "mo",
+      "score": "30-16",
+      "eventType": "Undisputed"
+    },
+    {
+      "id": "m021",
+      "order": 21,
+      "winner": "victor",
+      "loser": "destiny",
+      "score": "30-21",
+      "eventType": "City Tours"
+    },
+    {
+      "id": "m022",
+      "order": 22,
+      "winner": "jai",
+      "loser": "taffa",
+      "score": "30-27",
+      "eventType": "City Tours"
+    },
+    {
+      "id": "m023",
+      "order": 23,
+      "winner": "jai",
+      "loser": "lanrehoopz",
+      "score": "30-24",
+      "eventType": "Undisputed"
+    },
+    {
+      "id": "m024",
+      "order": 24,
+      "winner": "jai",
+      "loser": "hesi",
+      "score": "30-23",
+      "eventType": "Undisputed"
+    },
+    {
+      "id": "m025",
+      "order": 25,
+      "winner": "lanrehoopz",
+      "loser": "mayo",
+      "score": "24-5",
+      "eventType": "Undisputed"
+    },
+    {
+      "id": "m026",
+      "order": 26,
+      "winner": "lanrehoopz",
+      "loser": "dolapo",
+      "score": "30-10",
+      "eventType": "Undisputed"
+    },
+    {
+      "id": "m027",
+      "order": 27,
+      "winner": "lanrehoopz",
+      "loser": "hesi",
+      "score": "30-26",
+      "eventType": "Undisputed"
+    },
+    {
+      "id": "m028",
+      "order": 28,
+      "winner": "shaq",
+      "loser": "nes",
+      "score": "24-21",
+      "eventType": "Undisputed"
+    },
+    {
+      "id": "m029",
+      "order": 29,
+      "winner": "pep",
+      "loser": "nes",
+      "score": "30-27",
+      "eventType": "City Tours"
+    },
+    {
+      "id": "m030",
+      "order": 30,
+      "winner": "benjy",
+      "loser": "shaq",
+      "score": "30-29",
+      "eventType": "Undisputed"
+    },
+    {
+      "id": "m031",
+      "order": 31,
+      "winner": "kervy",
+      "loser": "shaq",
+      "score": "30-17",
+      "eventType": "Undisputed"
+    },
+    {
+      "id": "m032",
+      "order": 32,
+      "winner": "emmy",
+      "loser": "ongu",
+      "score": "30-19",
+      "eventType": "SFAS"
+    },
+    {
+      "id": "m033",
+      "order": 33,
+      "winner": "hesi",
+      "loser": "mayo",
+      "score": "21-11",
+      "eventType": "The League"
+    },
+    {
+      "id": "m034",
+      "order": 34,
+      "winner": "ongu",
+      "loser": "louis-norton",
+      "score": "30-29",
+      "eventType": "City Tours"
+    },
+    {
+      "id": "m035",
+      "order": 35,
+      "winner": "bode",
+      "loser": "louis-norton",
+      "score": "30-25",
+      "eventType": "Undisputed"
+    },
+    {
+      "id": "m036",
+      "order": 36,
+      "winner": "benjy",
+      "loser": "leron",
+      "score": "21-9",
+      "eventType": "SFAS"
+    },
+    {
+      "id": "m037",
+      "order": 37,
+      "winner": "nas",
+      "loser": "damarni",
+      "score": "30-22",
+      "eventType": "SFAS"
+    },
+    {
+      "id": "m038",
+      "order": 38,
+      "winner": "dolapo",
+      "loser": "seb",
+      "score": "21-10",
+      "eventType": "The League"
+    },
+    {
+      "id": "m039",
+      "order": 39,
+      "winner": "seb",
+      "loser": "ope",
+      "score": "19-11",
+      "eventType": "SFAS"
+    },
+    {
+      "id": "m040",
+      "order": 40,
+      "winner": "taiwo",
+      "loser": "dolapo",
+      "score": "24-9",
+      "eventType": "Undisputed"
+    },
+    {
+      "id": "m041",
+      "order": 41,
+      "winner": "skoob",
+      "loser": "splashy",
+      "score": "30-27",
+      "eventType": "SFAS"
+    },
+    {
+      "id": "m042",
+      "order": 42,
+      "winner": "bino",
+      "loser": "dolapo",
+      "score": "30-16",
+      "eventType": "SFAS"
+    },
+    {
+      "id": "m043",
+      "order": 43,
+      "winner": "noah",
+      "loser": "dolapo",
+      "score": "30-19",
+      "eventType": "City Tours"
+    }
+  ],
+  "trailers": [
+    {
+      "id": "undisputed-03",
+      "title": "Undisputed 03 — Official Trailer",
+      "property": "undisputed",
+      "src": "",
+      "youtubeId": "",
+      "poster": "/images/photos/undisputed-03-drive.jpg",
+      "note": "Source file is in Drive (Event Trailers / Undisputed 03 Trailer.mp4, 349 MB)."
+    },
+    {
+      "id": "letters-2",
+      "title": "Letters 2.0",
+      "property": "",
+      "src": "/media/video/letters-2.mp4",
+      "youtubeId": "",
+      "poster": "/media/video/letters-2.jpg",
+      "note": ""
+    }
+  ],
+  "interviews": [],
+  "partners": [
+    {
+      "name": "Pro Direct",
+      "logo": "/images/partners/pro-direct.png"
+    },
+    {
+      "name": "Bouncewear",
+      "logo": "/images/partners/bouncewear.png"
+    },
+    {
+      "name": "Kortsiide",
+      "logo": "/images/partners/kortsiide.png"
+    },
+    {
+      "name": "Jordan",
+      "logo": "/images/partners/jordan.png"
+    },
+    {
+      "name": "Joosy",
+      "logo": "/images/partners/joosy.png"
+    },
+    {
+      "name": "The Minimum Brand",
+      "logo": "/images/partners/the-minimum-brand.png"
+    },
+    {
+      "name": "The Corporate Network",
+      "logo": "/images/partners/the-corporate-network.png"
+    },
+    {
+      "name": "4ATHLETES",
+      "logo": "/images/partners/4athletes.png"
+    },
+    {
+      "name": "Soulfood",
+      "logo": "/images/partners/soulfood.png"
+    },
+    {
+      "name": "SBB",
+      "logo": "/images/partners/sbb.png"
+    },
+    {
+      "name": "AND1",
+      "logo": "/images/partners/and1.png"
+    },
+    {
+      "name": "GameonActive",
+      "logo": "/images/partners/gameonactive.png"
+    },
+    {
+      "name": "Trenchwork Sports",
+      "logo": "/images/partners/trenchwork-sports.png"
+    },
+    {
+      "name": "Central London Alliance",
+      "logo": "/images/partners/central-london-alliance.png"
+    },
+    {
+      "name": "London 3x3",
+      "logo": "/images/partners/london-3x3.png"
+    },
+    {
+      "name": "London Sports Festival",
+      "logo": "/images/partners/london-sports-festival.png"
+    }
+  ]
+}

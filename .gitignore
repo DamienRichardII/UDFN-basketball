@@ -1,0 +1,9 @@
+node_modules
+.next
+data/site.json
+data/uploads
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+tsconfig.tsbuildinfo
