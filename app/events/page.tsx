@@ -13,7 +13,7 @@ export default async function Events() {
   const props = [...site.properties].sort((a, b) => a.order - b.order);
   return (
     <>
-      <PageBackdrop src="/images/photos/crowd-hype.jpg" position="50% 30%" />
+      <PageBackdrop src="/images/photos/sfas-vol1-street-starz.jpg" position="50% 30%" />
       <section className="section page-top">
         <div className="wrap">
           <header className="page-head">
@@ -21,7 +21,7 @@ export default async function Events() {
             <p className="lead">Four properties. One platform. A road to the top.</p>
           </header>
           <div className="events-grid">
-            {props.map((p, i) => <PropertyCard key={p.slug} p={p} size="lg" priority={i < 2} />)}
+            {props.map((p, i) => <PropertyCard key={p.slug} p={{ ...p, image: p.eventsImage || p.image, imagePosition: p.eventsImagePosition || p.imagePosition }} size="lg" priority={i < 2} />)}
           </div>
         </div>
       </section>

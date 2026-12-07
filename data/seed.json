@@ -20,8 +20,10 @@
       "tagline": "Get Discovered. Earn Your Name.",
       "short": "Get discovered. Earn your name.",
       "intro": "The League is UDFN's entry point: an event for newer players to get discovered and start their road to the top.",
-      "image": "/images/photos/league-night-drive.jpg",
-      "imagePosition": "50% 45%",
+      "image": "/images/photos/sfas-vol1-crowd.jpg",
+      "imagePosition": "50% 60%",
+      "eventsImage": "/images/photos/league-dunk.jpg",
+      "eventsImagePosition": "50% 32%",
       "eventType": "The League",
       "order": 1,
       "stage": "Discover & Develop",
@@ -51,8 +53,10 @@
       "tagline": "Face London's Best.",
       "short": "Face London's best.",
       "intro": "Undisputed is the event where the best players in London play.",
-      "image": "/images/photos/undisputed-03-drive.jpg",
-      "imagePosition": "45% 35%",
+      "image": "/images/photos/undisputed-01-court.jpg",
+      "imagePosition": "50% 18%",
+      "eventsImage": "/images/photos/undisputed-03-winner-cheque.jpg",
+      "eventsImagePosition": "50% 35%",
       "eventType": "Undisputed",
       "order": 2,
       "stage": "Elite Competition",
@@ -83,13 +87,27 @@
       "tagline": "Represent Your City.",
       "short": "Represent your city.",
       "intro": "City Tours puts UDFN up against different cities and other 1v1 platforms. Players step up to represent their city.",
-      "image": "/images/photos/league-night-hype.jpg",
-      "imagePosition": "50% 35%",
+      "image": "/images/photos/sfas-vol1-bench.jpg",
+      "imagePosition": "55% 45%",
+      "eventsImage": "/images/photos/sfas-vol1-crowd.jpg",
+      "eventsImagePosition": "50% 60%",
       "eventType": "City Tours",
       "order": 3,
       "stage": "Elite Competition",
       "accent": "teal",
       "videos": [
+        {
+          "title": "UK pro tried to humiliate this Spanish streetballer (1v1)",
+          "youtubeId": "tHONIS7ys2Q"
+        },
+        {
+          "title": "Spain's shiftiest hooper is an absolute nightmare to guard (1v1)",
+          "youtubeId": "guInUh2W5KU"
+        },
+        {
+          "title": "This hooper went absolutely crazy in Barcelona",
+          "youtubeId": "JZM0ZaPrfCU"
+        },
         {
           "title": "UK's toughest shot maker vs Spain's most viral hooper",
           "youtubeId": "qBInBL5k5Kk"
@@ -115,8 +133,10 @@
       "tagline": "UK vs the World.",
       "short": "UK vs the World.",
       "intro": "Search For A Star is the pinnacle of UDFN, where UK players test their skill against the best 1v1 players in the world.",
-      "image": "/images/photos/sfas-vol2-portrait.jpg",
-      "imagePosition": "50% 25%",
+      "image": "/images/photos/sfas-vol1-udfn-ref.jpg",
+      "imagePosition": "50% 45%",
+      "eventsImage": "/images/photos/sfas-vol1-red-vs-black.jpg",
+      "eventsImagePosition": "50% 52%",
       "eventType": "SFAS",
       "order": 4,
       "stage": "The Pinnacle",
@@ -989,6 +1009,20 @@
     {
       "name": "AND1",
       "logo": "/images/partners/and1.png"
+    }
+  ],
+  "latestGames": [
+    {
+      "title": "They don't call him Hesi for no reason! (Streetballer vs pro hooper 1v1)",
+      "youtubeId": "j9K0Kq4IkVI"
+    },
+    {
+      "title": "He entered flow state vs the shiftiest hooper we've seen in 2026",
+      "youtubeId": "HH0wz6KF2b4"
+    },
+    {
+      "title": "The most disrespectful UK 1v1 ever",
+      "youtubeId": "jg0fy2D9LHc"
     }
   ]
 }
