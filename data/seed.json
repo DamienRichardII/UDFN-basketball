@@ -198,8 +198,8 @@
       "schedule": "/images/events/hunting-grounds-schedule.jpg",
       "matchups": [],
       "matchupsComplete": false,
-      "status": "draft",
-      "publishedAt": null
+      "status": "published",
+      "publishedAt": "2026-12-07T17:55:00Z"
     }
   ],
   "players": [
