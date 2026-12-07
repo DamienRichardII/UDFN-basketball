@@ -64,6 +64,26 @@
       "accent": "red",
       "videos": [
         {
+          "title": "Undisputed 03, Ep 5: Jordan vs Emmy",
+          "youtubeId": "iZ3Ylhy3UK4"
+        },
+        {
+          "title": "Undisputed 03, Ep 4: Mo vs Victor",
+          "youtubeId": "ZxsYkSSYqmQ"
+        },
+        {
+          "title": "Undisputed 03, Ep 3: Louis vs Bode",
+          "youtubeId": "osfkg5d1jak"
+        },
+        {
+          "title": "Undisputed 03, Ep 2: Kervy vs Shaq",
+          "youtubeId": "amsuwYT-00w"
+        },
+        {
+          "title": "Undisputed 03, Ep 1: Dolapo vs Lanre",
+          "youtubeId": "eFQK7Dtb2ZI"
+        },
+        {
           "title": "NCAA D1 hooper vs London's shiftiest hooper | London's Undisputed 01",
           "youtubeId": "77SfXjgMayU"
         },
@@ -124,7 +144,8 @@
           "title": "Taking on Coventry's best young talent",
           "youtubeId": "-HRa9_gXPbg"
         }
-      ]
+      ],
+      "trailerId": "city-tours-trailer"
     },
     {
       "slug": "sfas",
@@ -154,7 +175,8 @@
           "title": "Moon's official UK 1v1 debut: Jordan vs Moon",
           "youtubeId": "ndQrndDazIY"
         }
-      ]
+      ],
+      "trailerId": "sfas-vol-2-trailer"
     }
   ],
   "events": [
@@ -983,6 +1005,33 @@
       "note": "Source file is in Drive (Event Trailers / Undisputed 03 Trailer.mp4, 349 MB)."
     },
     {
+      "id": "sfas-vol-2-trailer",
+      "title": "Search For A Star Vol. 2 — Trailer",
+      "property": "sfas",
+      "src": "",
+      "youtubeId": "UA9Semf56N8",
+      "poster": "https://i.ytimg.com/vi/UA9Semf56N8/maxresdefault.jpg",
+      "note": ""
+    },
+    {
+      "id": "sfas-vol-1-trailer",
+      "title": "Search For A Star Vol. 1 — Trailer",
+      "property": "sfas",
+      "src": "",
+      "youtubeId": "FTRU2kgOJTg",
+      "poster": "https://i.ytimg.com/vi/FTRU2kgOJTg/maxresdefault.jpg",
+      "note": ""
+    },
+    {
+      "id": "city-tours-trailer",
+      "title": "City Tours: London vs Barcelona — Trailer",
+      "property": "city-tours",
+      "src": "",
+      "youtubeId": "I7DMg9lOrh4",
+      "poster": "https://i.ytimg.com/vi/I7DMg9lOrh4/maxresdefault.jpg",
+      "note": ""
+    },
+    {
       "id": "letters-2",
       "title": "Letters 2.0",
       "property": "",
@@ -1013,16 +1062,16 @@
   ],
   "latestGames": [
     {
-      "title": "They don't call him Hesi for no reason! (Streetballer vs pro hooper 1v1)",
-      "youtubeId": "j9K0Kq4IkVI"
+      "title": "“He's a f*ckin bum!” This 1v1 rivalry got instantly personal",
+      "youtubeId": "iZ3Ylhy3UK4"
     },
     {
-      "title": "He entered flow state vs the shiftiest hooper we've seen in 2026",
-      "youtubeId": "HH0wz6KF2b4"
+      "title": "This undefeated British pro is impossible to guard 1v1",
+      "youtubeId": "ZxsYkSSYqmQ"
     },
     {
-      "title": "The most disrespectful UK 1v1 ever",
-      "youtubeId": "jg0fy2D9LHc"
+      "title": "Best U19 1v1 hooper in Europe shocked the entire gym",
+      "youtubeId": "amsuwYT-00w"
     }
   ]
 }

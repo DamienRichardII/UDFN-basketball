@@ -29,12 +29,15 @@ export default function ContactForm({ email }: { email: string }) {
     if (!SB_URL || !SB_KEY) return openMail(f);
     setState("sending");
     try {
+      const enquiry = { name: String(f.get("name")).trim(), email: String(f.get("email")).trim(), topic: f.get("reason"), message: String(f.get("message")).trim() };
       const res = await fetch(`${SB_URL}/rest/v1/contact_enquiries`, {
         method: "POST",
         headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
-        body: JSON.stringify({ name: String(f.get("name")).trim(), email: String(f.get("email")).trim(), topic: f.get("reason"), message: String(f.get("message")).trim() }),
+        body: JSON.stringify(enquiry),
       });
       if (!res.ok) throw new Error(String(res.status));
+      // Email copy via Resend (no-op until RESEND_API_KEY is set); the stored enquiry is what counts.
+      fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(enquiry) }).catch(() => {});
       form.reset();
       setState("sent");
     } catch {
