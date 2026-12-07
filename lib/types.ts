@@ -7,7 +7,7 @@ export interface Settings {
 }
 export interface Property {
   slug: string; name: string; shortName?: string; tagline: string; short: string; intro: string;
-  image: string; imagePosition?: string; eventType: string; order: number; stage: string; trailerId?: string;
+  image: string; imagePosition?: string; eventsImage?: string; eventsImagePosition?: string; eventType: string; order: number; stage: string; trailerId?: string;
   /** Colour theme for cards, pathway and property page: yellow | red | teal | gold. */
   accent?: string;
   /** YouTube games to watch from the site. */
