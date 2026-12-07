@@ -20,7 +20,7 @@ export default async function About() {
   const site = await getSite();
   return (
     <>
-      <PageBackdrop src="/images/photos/sfas-vol1-crowd.jpg" position="50% 45%" />
+      <PageBackdrop src="/images/photos/sfas-vol1-bench.jpg" position="55% 40%" />
       <section className="section page-top">
         <div className="wrap split split--wide">
           <div>
@@ -30,7 +30,7 @@ export default async function About() {
             <p className="ambition"><span className="eyebrow">Our ambition</span>Build the biggest competitive 1v1 league in Europe.</p>
           </div>
           <div className="about-visual">
-            <Image src="/images/photos/league-night-layup.jpg" alt="A UDFN 1v1 game: a player rises for a layup in front of a packed sideline." width={1438} height={1080} sizes="(max-width: 760px) 100vw, 45vw" />
+            <Image src="/images/photos/sfas-vol1-red-vs-black-wide.jpg" alt="A UDFN 1v1 game: a player in red drives past his defender in front of a packed sideline." width={2000} height={1500} sizes="(max-width: 760px) 100vw, 45vw" />
             <Image src="/images/photos/undisputed-03-winner.jpg" alt="An Undisputed winner receives the cheque on court." width={2048} height={1363} sizes="(max-width: 760px) 50vw, 22vw" />
           </div>
         </div>
