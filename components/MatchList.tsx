@@ -21,7 +21,7 @@ export default function MatchList({ matches, players, perspective }: { matches: 
           const p = find(slug);
           return (
             <div className={`game__side ${win ? "game__side--win" : "game__side--loss"}`}>
-              <span className="game__avatar">{p ? <Portrait player={p} sizes="44px" /> : null}</span>
+              <span className="game__avatar">{p ? <Portrait player={p} sizes="44px" avatar /> : null}</span>
               <span className="game__who">
                 {p ? <Link href={`/players/${slug}`}>{p.name}</Link> : slug}
                 <span className="game__res">{win ? "Win" : "Loss"}</span>

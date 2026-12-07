@@ -29,7 +29,7 @@ export default async function Leaderboard() {
                 <td className="num pos">{r.position}</td>
                 <td>
                   <Link href={`/players/${r.player.slug}`} className="lb-player">
-                    <span className="lb-avatar"><Portrait player={r.player} sizes="40px" /></span>
+                    <span className="lb-avatar"><Portrait player={r.player} sizes="40px" avatar /></span>
                     <span>{r.player.name}</span>
                   </Link>
                 </td>
@@ -40,7 +40,7 @@ export default async function Leaderboard() {
             ))}
           </tbody>
         </table>
-        <p className="muted small">= joint position. 1v1 results only.</p>
+        <p className="muted small">1v1 results only.</p>
       </div>
     </section>
     </>
