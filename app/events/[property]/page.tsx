@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function PropertyPage({ params }: Params) {
   const { property } = await params;
-  const site = getSite();
+  const site = await getSite();
   const p = site.properties.find((x) => x.slug === property);
   if (!p) notFound();
 

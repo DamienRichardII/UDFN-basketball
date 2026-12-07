@@ -1,12 +1,20 @@
 import seed from "@/data/seed.json";
 import type { SiteData, UdfnEvent } from "./types";
+import { supabaseEnabled, readFromSupabase } from "./supabase";
 
-// Frontend-only for now: content is read from data/seed.json at build/request time.
-// The admin, persistence and publishing workflow will be added with the backend later.
+// Content comes from Supabase when its env vars are set, otherwise (or on any error) from data/seed.json.
 export const isPreviewMode = () => (process.env.SITE_MODE || "preview") !== "live";
 
-export function readData(): SiteData {
-  return seed as unknown as SiteData;
+const local = () => seed as unknown as SiteData;
+
+export async function readData(): Promise<SiteData> {
+  if (!supabaseEnabled()) return local();
+  try {
+    return await readFromSupabase(local(), isPreviewMode());
+  } catch (err) {
+    console.error("Supabase unavailable, using data/seed.json:", err);
+    return local();
+  }
 }
 
 /**
@@ -14,8 +22,8 @@ export function readData(): SiteData {
  * Draft events are only visible on the private preview (SITE_MODE=preview, behind the password),
  * always labelled "Draft". On the live site (SITE_MODE=live) only published events appear.
  */
-export function getSite(): SiteData {
-  const data = readData();
+export async function getSite(): Promise<SiteData> {
+  const data = await readData();
   const today = new Date().toISOString().slice(0, 10);
   const showDrafts = isPreviewMode();
   return { ...data, events: data.events.filter((e) => (e.status === "published" || showDrafts) && e.date >= today) };
