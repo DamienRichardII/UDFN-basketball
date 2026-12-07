@@ -43,8 +43,8 @@ create table if not exists public.events (
   title text not null,
   kicker text,
   date date not null,
-  time text,
-  venue text,
+  time text not null default '',
+  venue text not null default '',
   entry text not null default 'free' check (entry in ('free','paid')),
   price_label text,
   cta_label text,
@@ -117,7 +117,7 @@ from public.players p
 left join public.matches m on m.winner = p.slug or m.loser = p.slug
 where p.eligible and not p.excluded
 group by p.slug, p.name
-order by wins desc, losses asc, p.name;
+order by wins desc, count(m.id) desc, p.name;  -- same rule as lib/leaderboard.ts: more games first on equal wins
 
 -- Row Level Security
 alter table public.site_settings     enable row level security;

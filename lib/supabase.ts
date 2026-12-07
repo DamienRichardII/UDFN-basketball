@@ -53,9 +53,9 @@ export async function readFromSupabase(fallback: SiteData, withDrafts: boolean):
       trailerId: orUndef(p.trailer_id), accent: orUndef(p.accent), videos: p.videos ?? [],
     })),
     events: events.map((e) => ({
-      id: e.id, slug: e.slug, property: e.property, title: e.title, kicker: orUndef(e.kicker), date: e.date, time: e.time,
-      venue: e.venue, entry: e.entry, priceLabel: e.price_label, ctaLabel: e.cta_label, bookingUrl: e.booking_url,
-      summary: e.summary, image: e.image, schedule: orUndef(e.schedule), matchups: e.matchups ?? [],
+      id: e.id, slug: e.slug, property: e.property, title: e.title, kicker: orUndef(e.kicker), date: e.date, time: e.time ?? "",
+      venue: e.venue ?? "", entry: e.entry, priceLabel: e.price_label ?? "", ctaLabel: e.cta_label ?? "", bookingUrl: e.booking_url ?? "",
+      summary: e.summary ?? "", image: e.image ?? "", schedule: orUndef(e.schedule), matchups: e.matchups ?? [],
       matchupsComplete: e.matchups_complete, status: e.status, publishedAt: e.published_at,
     })),
     players: players.map((p) => ({
