@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageBackdrop from "@/components/PageBackdrop";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSite } from "@/lib/content";
@@ -26,6 +27,8 @@ export default async function PlayerPage({ params }: Params) {
   const pct = rec.games ? Math.round((rec.wins / rec.games) * 100) : 0;
 
   return (
+    <>
+    <PageBackdrop src={player.portrait || "/images/photos/undisputed-03-kervy-shaq.jpg"} position={player.portrait ? "50% 25%" : "50% 40%"} side={!!player.portrait} blur={!!player.portrait} />
     <section className="section page-top">
       <div className="wrap">
         <Link href="/leaderboard" className="back"><span aria-hidden="true">←</span> Back to leaderboard</Link>
@@ -51,5 +54,6 @@ export default async function PlayerPage({ params }: Params) {
         </div>
       </div>
     </section>
+    </>
   );
 }

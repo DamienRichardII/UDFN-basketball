@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageBackdrop from "@/components/PageBackdrop";
 import Link from "next/link";
 import { getSite } from "@/lib/content";
 import { buildLeaderboard } from "@/lib/leaderboard";
@@ -10,6 +11,8 @@ export default async function Leaderboard() {
   const site = await getSite();
   const { rows } = buildLeaderboard(site.players, site.matches);
   return (
+    <>
+    <PageBackdrop src="/images/photos/sfas-vol2-portrait.jpg" position="50% 20%" side mono />
     <section className="section page-top">
       <div className="wrap lb-wrap">
         <header className="page-head">
@@ -40,5 +43,6 @@ export default async function Leaderboard() {
         <p className="muted small">= joint position. 1v1 results only.</p>
       </div>
     </section>
+    </>
   );
 }

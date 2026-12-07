@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageBackdrop from "@/components/PageBackdrop";
 import Image from "next/image";
 import Link from "next/link";
 import { getSite } from "@/lib/content";
@@ -19,6 +20,7 @@ export default async function About() {
   const site = await getSite();
   return (
     <>
+      <PageBackdrop src="/images/photos/league-night-crowd.jpg" position="50% 30%" />
       <section className="section page-top">
         <div className="wrap split split--wide">
           <div>

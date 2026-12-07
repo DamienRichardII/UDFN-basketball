@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageBackdrop from "@/components/PageBackdrop";
 import { getSite } from "@/lib/content";
 import PropertyCard from "@/components/PropertyCard";
 import WatchGrid from "@/components/WatchGrid";
@@ -12,6 +13,7 @@ export default async function Events() {
   const props = [...site.properties].sort((a, b) => a.order - b.order);
   return (
     <>
+      <PageBackdrop src="/images/photos/crowd-hype.jpg" position="50% 30%" />
       <section className="section page-top">
         <div className="wrap">
           <header className="page-head">
