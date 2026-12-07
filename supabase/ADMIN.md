@@ -1,6 +1,6 @@
 # Page admin UDFN : mise en route
 
-Adresse : `/admin` (par exemple https://udfn-site-preview.up.railway.app/admin). Tant que le site est en preview, la page est derrière le mot de passe du site. Elle n'est jamais indexée par Google.
+Adresse : **https://udfn-basketball.vercel.app/admin** (Vercel uniquement : sur Railway, `/admin` répond 404). Vercel protège cette adresse (Vercel Authentication) : il faut être connecté à ton compte Vercel, qui a accès au projet. Si le mot de passe de preview (`PREVIEW_PASSWORD`) est aussi défini sur Vercel, il sera demandé avant. La page n'est jamais indexée par Google.
 
 Administrateur : **info@udfnbasketball.com**. Personne d'autre ne peut rien modifier, même avec un compte Supabase : la base refuse toute écriture qui ne vient pas de cette adresse, une fois l'e-mail confirmé (règles RLS et fonction `is_admin()`).
 
@@ -30,23 +30,23 @@ Supabase > **Authentication** > **Users** > **Add user** > **Create new user** :
 - Password : choisis-le toi-même (12 caractères minimum), et garde-le dans ton gestionnaire de mots de passe.
 - Coche **Auto Confirm User**.
 
-Autre possibilité : ouvre `/admin` et clique sur « Forgotten or first password? Email me a link ». Un lien arrive dans la boîte info@udfnbasketball.com pour choisir le mot de passe. Pour que ce lien fonctionne, fais d'abord l'étape 3.
+Autre possibilité : ouvre https://udfn-basketball.vercel.app/admin et clique sur « Forgotten or first password? Email me a link ». Un lien arrive dans la boîte info@udfnbasketball.com pour choisir le mot de passe. Pour que ce lien fonctionne, fais d'abord l'étape 3.
 
 ### 3. Réglages d'authentification
 Supabase > **Authentication** :
 - **Sign In / Providers** > Email : garde Email activé et **désactive « Allow new users to sign up »**. Personne ne pourra créer de compte. Même si quelqu'un y arrivait, il ne pourrait rien modifier.
-- **URL Configuration** : Site URL = l'adresse du site (Railway pour l'instant, puis https://udfnbasketball.com). Dans **Redirect URLs**, ajoute `https://udfn-site-preview.up.railway.app/admin`, et plus tard `https://udfnbasketball.com/admin`.
+- **URL Configuration** : Site URL = `https://udfn-basketball.vercel.app`. Dans **Redirect URLs**, ajoute `https://udfn-basketball.vercel.app/admin`.
 
 ### 4. Variables sur l'hébergement
-Railway > service `udfn-site` > **Variables**, et Vercel > Settings > Environment Variables (Production et Preview) :
+Vercel > projet udfn-basketball > Settings > **Environment Variables** (Production et Preview). Ajoute les mêmes sur Railway (service `udfn-site` > Variables) pour que le site public lise aussi Supabase et que le formulaire Contact arrive dans l'onglet Messages :
 - `NEXT_PUBLIC_SUPABASE_URL` = `https://higffaclrrhqugttiwmd.supabase.co`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` = la clé `sb_publishable_…`
 - Facultatif, côté serveur uniquement : `SUPABASE_SECRET_KEY` = la clé secrète. Elle sert seulement à afficher les brouillons sur la preview protégée. **Ne la mets jamais** dans une variable `NEXT_PUBLIC_…` ni dans le dépôt GitHub.
 
-Ensuite, redéploie : les variables `NEXT_PUBLIC_` sont intégrées au moment du build.
+Ensuite, redéploie (Vercel > Deployments > le dernier > Redeploy) : les variables `NEXT_PUBLIC_` sont intégrées au moment du build.
 
 ### 5. Vérifier
-Ouvre `/admin`, connecte-toi avec info@udfnbasketball.com, puis modifie un petit texte dans « Site & texts ». Il doit apparaître sur le site en une minute environ. Pour tester le formulaire Contact, envoie un message : il doit arriver dans l'onglet Messages.
+Ouvre https://udfn-basketball.vercel.app/admin, connecte-toi avec info@udfnbasketball.com, puis modifie un petit texte dans « Site & texts ». Il doit apparaître sur le site en une minute environ. Pour tester le formulaire Contact, envoie un message : il doit arriver dans l'onglet Messages.
 
 ## Sécurité, en bref
 - Le navigateur ne connaît que la clé publique (publishable). Chaque écriture est vérifiée par la base de données (RLS) : seule l'adresse inscrite dans la table `admins`, avec un e-mail confirmé, peut écrire.
