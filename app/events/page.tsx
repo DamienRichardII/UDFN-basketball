@@ -13,7 +13,7 @@ export default async function Events() {
   const props = [...site.properties].sort((a, b) => a.order - b.order);
   return (
     <>
-      <PageBackdrop src="/images/photos/crowd-hype.jpg" position="50% 30%" />
+      <PageBackdrop src="/images/photos/sfas-vol1-street-starz.jpg" position="50% 30%" />
       <section className="section page-top">
         <div className="wrap">
           <header className="page-head">
