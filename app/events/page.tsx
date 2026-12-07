@@ -21,7 +21,7 @@ export default async function Events() {
             <p className="lead">Four properties. One platform. A road to the top.</p>
           </header>
           <div className="events-grid">
-            {props.map((p, i) => <PropertyCard key={p.slug} p={p} size="lg" priority={i < 2} />)}
+            {props.map((p, i) => <PropertyCard key={p.slug} p={{ ...p, image: p.eventsImage || p.image, imagePosition: p.eventsImagePosition || p.imagePosition }} size="lg" priority={i < 2} />)}
           </div>
         </div>
       </section>
