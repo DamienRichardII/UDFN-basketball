@@ -22,7 +22,7 @@ Checks: `npm run typecheck` and `npm test` (leaderboard ranking rules).
 - Edit content in `data/seed.json`, then rebuild.
 - Events with `"status": "draft"` appear only on the private preview (`SITE_MODE=preview`),
   labelled "Draft". With `SITE_MODE=live` they are never shown (pages, sitemap, share metadata).
-  Hunting Grounds stays draft until Dolapo confirms it. Nothing publishes itself
+  Hunting Grounds was published on 7 Dec 2026 after Dolapo approved the launch. Nothing publishes itself
   when a date passes; past events are hidden.
 - Leaderboard: players with `"eligible": true` (green cell in the spreadsheet), Dolapo
   excluded; shows wins, losses and win %; sorted by wins, then games played; equal on both =
@@ -58,4 +58,4 @@ the PR description for the exact steps).
 ## Search engines
 
 `SITE_MODE` defaults to `preview`: `X-Robots-Tag: noindex` on every response and
-`robots.txt` disallows all. Set `SITE_MODE=live` only after Dolapo signs off.
+`robots.txt` disallows all. Live since 7 Dec 2026 (Dolapo approved): Vercel production runs `SITE_MODE=live`.
