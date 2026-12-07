@@ -20,7 +20,7 @@ export default async function About() {
   const site = await getSite();
   return (
     <>
-      <PageBackdrop src="/images/photos/league-night-crowd.jpg" position="50% 30%" />
+      <PageBackdrop src="/images/photos/sfas-vol1-crowd.jpg" position="50% 45%" />
       <section className="section page-top">
         <div className="wrap split split--wide">
           <div>

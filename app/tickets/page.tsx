@@ -14,7 +14,7 @@ export default async function Tickets({ searchParams }: { searchParams: Promise<
   const fallback = e?.bookingUrl || site.settings.ticketTailorFallbackUrl;
   return (
     <>
-    <PageBackdrop src="/images/photos/undisputed-03-drive-2.jpg" position="50% 40%" />
+    <PageBackdrop src="/images/photos/sfas-vol1-gym.jpg" position="50% 35%" />
     <section className="section page-top tickets">
       <div className="wrap">
         <h1 className="display display--md">Tickets</h1>

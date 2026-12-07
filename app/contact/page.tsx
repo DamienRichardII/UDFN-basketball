@@ -10,7 +10,7 @@ export default async function Contact() {
   const { settings } = await getSite();
   return (
     <>
-    <PageBackdrop src="/images/photos/crowd-bench.jpg" position="50% 40%" />
+    <PageBackdrop src="/images/photos/sfas-vol2-main-event-mono.jpg" position="40% 40%" />
     <section className="section page-top contact">
       <div className="wrap split split--wide">
         <div>
