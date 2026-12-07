@@ -59,11 +59,16 @@ export async function readFromSupabase(fallback: SiteData, withDrafts: boolean):
       summary: e.summary ?? "", image: e.image ?? "", schedule: orUndef(e.schedule), matchups: e.matchups ?? [],
       matchupsComplete: e.matchups_complete, status: e.status, publishedAt: e.published_at,
     })),
-    players: players.map((p) => ({
-      slug: p.slug, name: p.name, eligible: p.eligible, excluded: p.excluded, sheetColour: p.sheet_colour,
-      portrait: p.portrait ?? "", portraitCandidate: p.portrait_candidate ?? "", portraitFile: p.portrait_file ?? "",
-      portraitStatus: p.portrait_status, videos: p.videos ?? [],
-    })),
+    players: players.map((p) => {
+      // A row saved before the official portraits existed keeps an empty portrait: use the one shipped with the site.
+      const shipped = fallback.players.find((f) => f.slug === p.slug);
+      const useShipped = !p.portrait && !!shipped?.portrait;
+      return {
+        slug: p.slug, name: p.name, eligible: p.eligible, excluded: p.excluded, sheetColour: p.sheet_colour,
+        portrait: useShipped ? shipped!.portrait : p.portrait ?? "", portraitCandidate: p.portrait_candidate ?? "", portraitFile: p.portrait_file ?? "",
+        portraitStatus: useShipped ? shipped!.portraitStatus : p.portrait_status, videos: p.videos ?? [],
+      };
+    }),
     matches: matches.map((m) => ({ id: m.id, order: m.sort_order, winner: m.winner, loser: m.loser, score: m.score, eventType: m.event_type })),
     trailers: trailers.map((t) => ({
       id: t.id, title: t.title, property: t.property ?? "", src: t.src ?? "", youtubeId: t.youtube_id ?? "", poster: t.poster ?? "", note: t.note ?? "",
