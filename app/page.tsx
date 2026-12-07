@@ -1,15 +1,19 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getSite, upcoming, formatDate } from "@/lib/content";
+import { getSite, upcoming } from "@/lib/content";
 import PropertyCard from "@/components/PropertyCard";
 import VideoPlayer from "@/components/VideoPlayer";
-import { Arrow } from "@/components/Icons";
+import EventPromo from "@/components/EventPromo";
+import RoadToTheTop from "@/components/RoadToTheTop";
+import WatchGrid from "@/components/WatchGrid";
+import { Arrow, YouTube } from "@/components/Icons";
 
 export default async function Home() {
   const site = await getSite();
   const props = [...site.properties].sort((a, b) => a.order - b.order);
   const next = upcoming(site.events)[0];
   const trailer = site.trailers.find((t) => t.id === site.settings.featuredTrailerId);
+  const latest = props.map((p) => p.videos?.[0]).filter((v): v is NonNullable<typeof v> => !!v).slice(0, 3);
 
   return (
     <>
@@ -23,12 +27,28 @@ export default async function Home() {
             <span className="line"><span>Has A Road To</span></span>
             <span className="line line--accent"><span>The Top</span></span>
           </h1>
-          <p className="hero__signature">{site.settings.signature}</p>
-          <Link href="/events" className="btn btn-outline">Explore events <Arrow /></Link>
+          <p className="hero__home">
+            <Image src="/images/brand/udfn-logo-white-rings.png" alt="UDFN Basketball" width={1200} height={319} sizes="150px" className="hero__logo" />
+            <span>{site.settings.signature}</span>
+          </p>
+          <div className="hero__cta">
+            {next && <Link href={`/tickets?event=${next.slug}`} className="btn btn-primary">Get tickets <Arrow /></Link>}
+            <Link href="/events" className="btn btn-outline">Explore events <Arrow /></Link>
+          </div>
         </div>
       </section>
 
-      <section className="section section--tight" aria-labelledby="props-title">
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker__track">
+          {[0, 1].map((k) => (
+            <span key={k}>{props.map((p) => <span key={p.slug} className={`ticker__item accent-${p.accent || "yellow"}`}>{p.shortName || p.name}<em>{p.tagline}</em></span>)}</span>
+          ))}
+        </div>
+      </div>
+
+      {next && <EventPromo e={next} />}
+
+      <section className="section" aria-labelledby="props-title">
         <div className="wrap">
           <h2 id="props-title" className="eyebrow-title">Our properties</h2>
           <div className="prop-grid">
@@ -37,33 +57,20 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="next-title">
-        <div className="wrap split">
-          <div className="next-event">
-            <h2 id="next-title" className="eyebrow-title">Next event</h2>
-            {next ? (
-              <Link href={`/events/${next.property}/${next.slug}`} className="next-card">
-                <span className="next-card__media"><Image src={next.image} alt="" fill sizes="(max-width: 760px) 40vw, 200px" /></span>
-                <span className="next-card__body">
-                  {next.kicker && <span className="eyebrow">{next.kicker}</span>}
-                  <span className="next-card__title">{next.title}</span>
-                  <span className="meta">{formatDate(next.date)} · {next.venue}</span>
-                  {next.entry === "free" && <span className="pill">{next.priceLabel}</span>}
-                </span>
-              </Link>
-            ) : (
-              <div className="next-card next-card--empty">
-                <span className="next-card__title">Announcement coming soon</span>
-                <span className="meta">The next UDFN event is being finalised. Follow us on Instagram to hear first.</span>
-                <a href={site.settings.instagram} target="_blank" rel="noopener noreferrer" className="link">{site.settings.instagramHandle} <Arrow /></a>
-              </div>
-            )}
+      <RoadToTheTop properties={props} />
+
+      <section className="section" aria-labelledby="watch-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="watch-title" className="eyebrow-title">Watch the games</h2>
+            <a className="link" href={site.settings.youtube} target="_blank" rel="noopener noreferrer"><YouTube /> All games on YouTube <Arrow /></a>
           </div>
-          {trailer && (
-            <div className="feature-trailer">
-              <h2 className="eyebrow-title">Featured trailer</h2>
-              <VideoPlayer title={trailer.title} src={trailer.src} youtubeId={trailer.youtubeId} poster={trailer.poster} fallbackHref={site.settings.youtube} />
-            </div>
+          {trailer && (trailer.src || trailer.youtubeId) ? (
+            <div className="feature-trailer"><VideoPlayer title={trailer.title} src={trailer.src} youtubeId={trailer.youtubeId} poster={trailer.poster} fallbackHref={site.settings.youtube} /></div>
+          ) : null}
+          <WatchGrid videos={latest} youtube={site.settings.youtube} />
+          {!next && (
+            <p className="muted small">Next event: announcement coming soon. Follow <a className="link" href={site.settings.instagram} target="_blank" rel="noopener noreferrer">{site.settings.instagramHandle}</a> to hear first.</p>
           )}
         </div>
       </section>

@@ -1,30 +1,43 @@
 import Link from "next/link";
 import type { Match, Player } from "@/lib/types";
+import Portrait from "./Portrait";
 
+function split(score: string): [string, string] {
+  const m = score.match(/(\d+)\s*[-–]\s*(\d+)/);
+  return m ? [m[1], m[2]] : [score, ""];
+}
+
+/** Game cards: winner on the left in colour, score in the middle, newest first. */
 export default function MatchList({ matches, players, perspective }: { matches: Match[]; players: Player[]; perspective?: string }) {
-  const name = (s: string) => players.find((p) => p.slug === s)?.name || s;
-  const link = (s: string) => <Link href={`/players/${s}`}>{name(s)}</Link>;
+  const find = (s: string) => players.find((p) => p.slug === s);
   if (!matches.length) return <p className="muted">No results recorded yet.</p>;
+  const sorted = [...matches].sort((a, b) => b.order - a.order);
   return (
-    <table className="results">
-      <caption className="sr-only">Match results</caption>
-      <thead>
-        <tr>{perspective ? <><th scope="col">Opponent</th><th scope="col">Event</th><th scope="col" className="num">Score</th><th scope="col" className="num">Result</th></> : <><th scope="col">Winner</th><th scope="col">Loser</th><th scope="col" className="num">Score</th></>}</tr>
-      </thead>
-      <tbody>
-        {[...matches].sort((a, b) => b.order - a.order).map((m) => {
-          if (!perspective) return <tr key={m.id}><td>{link(m.winner)}</td><td>{link(m.loser)}</td><td className="num">{m.score}</td></tr>;
-          const won = m.winner === perspective;
+    <ol className="games" aria-label="Match results, newest first">
+      {sorted.map((m) => {
+        const [ws, ls] = split(m.score);
+        const won = perspective ? m.winner === perspective : undefined;
+        const side = (slug: string, win: boolean) => {
+          const p = find(slug);
           return (
-            <tr key={m.id}>
-              <td>vs {link(won ? m.loser : m.winner)}</td>
-              <td>{m.eventType}</td>
-              <td className="num">{m.score}</td>
-              <td className={`num result ${won ? "w" : "l"}`}><abbr title={won ? "Win" : "Loss"}>{won ? "W" : "L"}</abbr></td>
-            </tr>
+            <div className={`game__side ${win ? "game__side--win" : "game__side--loss"}`}>
+              <span className="game__avatar">{p ? <Portrait player={p} sizes="44px" /> : null}</span>
+              <span className="game__who">
+                {p ? <Link href={`/players/${slug}`}>{p.name}</Link> : slug}
+                <span className="game__res">{win ? "Win" : "Loss"}</span>
+              </span>
+            </div>
           );
-        })}
-      </tbody>
-    </table>
+        };
+        return (
+          <li key={m.id} className={`game${won === undefined ? "" : won ? " game--w" : " game--l"}`}>
+            <span className="game__meta"><span>Game {m.order}</span><span>{m.eventType}</span></span>
+            {side(m.winner, true)}
+            <span className="game__score" aria-label={`Score ${ws} to ${ls}`}><b>{ws}</b><i aria-hidden="true">–</i><span>{ls}</span></span>
+            {side(m.loser, false)}
+          </li>
+        );
+      })}
+    </ol>
   );
 }

@@ -11,7 +11,7 @@ export default function Footer({ settings }: { settings: Settings }) {
     <footer className="site-footer">
       <div className="wrap footer-inner">
         <div>
-          <Image src="/images/brand/udfn-logo-secondary.png" alt="UDFN Basketball" width={140} height={31} />
+          <Image src="/images/brand/udfn-logo-white-rings.png" alt="UDFN Basketball" width={150} height={40} />
           <p className="signature">{settings.signature}</p>
         </div>
         <nav aria-label="Footer" className="footer-nav">

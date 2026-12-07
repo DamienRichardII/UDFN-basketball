@@ -3,8 +3,9 @@
 Next.js 15 (App Router) + TypeScript + plain CSS, British English.
 
 This is the **frontend-only** version: all content (events, players, results, partners,
-trailers) is read from `data/seed.json`. There is no admin, database, contact sending or
-password gate yet; those come with the backend later.
+trailers, YouTube games) is read from `data/seed.json`. There is no admin, database or contact
+sending yet; those come with the backend later. A password gate protects the private preview
+(see below).
 
 ## Run locally
 
@@ -19,15 +20,32 @@ Checks: `npm run typecheck` and `npm test` (leaderboard ranking rules).
 ## Content rules
 
 - Edit content in `data/seed.json`, then rebuild.
-- Events with `"status": "draft"` are never shown (pages, sitemap, share metadata).
-  Hunting Grounds stays draft until Dolapo confirms all matchups. Nothing publishes itself
+- Events with `"status": "draft"` appear only on the private preview (`SITE_MODE=preview`),
+  labelled "Draft". With `SITE_MODE=live` they are never shown (pages, sitemap, share metadata).
+  Hunting Grounds stays draft until Dolapo confirms it. Nothing publishes itself
   when a date passes; past events are hidden.
 - Leaderboard: players with `"eligible": true` (green cell in the spreadsheet), Dolapo
-  excluded; sorted by wins, then games played; equal on both = joint position.
+  excluded; shows wins, losses and win %; sorted by wins, then games played; equal on both =
+  joint position.
   `scripts/import_spreadsheet.py` re-imports the spreadsheet.
-- Contact form opens the visitor's email app addressed to udfn.basketball@gmail.com;
+- Contact form opens the visitor's email app addressed to info@udfnbasketball.com;
   the site never claims a message was sent.
 - Tickets: the official Ticket Tailor widget is embedded once on `/tickets`, with a fallback link.
+
+- YouTube games: each property in `data/seed.json` has a `videos` list (`title`, `youtubeId`).
+  They play inside the site (youtube-nocookie) only when the visitor presses play.
+- Property colours: `accent` = `yellow` | `red` | `teal` | `gold`.
+
+## Private preview gate
+
+With `SITE_MODE=preview` and `PREVIEW_PASSWORD` set, every request needs HTTP Basic auth
+(`PREVIEW_USER`, default `udfn`). Switching to `SITE_MODE=live` removes the gate.
+
+## Domain
+
+`udfnbasketball.com` and `www.udfnbasketball.com` must both reach the site. Add both as custom
+domains on the host, then create at the registrar the DNS records the host gives you (see
+the PR description for the exact steps).
 
 ## Search engines
 

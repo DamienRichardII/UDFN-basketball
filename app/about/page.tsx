@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getSite } from "@/lib/content";
 import { Arrow } from "@/components/Icons";
+import RoadToTheTop from "@/components/RoadToTheTop";
 
 export const metadata: Metadata = { title: "About", description: "The UK's 1v1 basketball league, founded in London on 29 September 2024." };
 
@@ -24,28 +25,16 @@ export default async function About() {
             <h1 className="display">About UDFN</h1>
             <p className="lead">UDFN is built around a 1v1 competitive pathway designed to take players from unknown talent to the international stage.</p>
             <p>We are the home of 1v1 in the UK, also featuring top European and US talent. The 1v1 league has been active since <strong>29 September 2024</strong>, with London as our base.</p>
-            <p>Our ambition: build the biggest competitive league in Europe.</p>
-            <ul className="team">
-              <li><strong>Dolapo Enoch</strong><span>Owner</span></li>
-              <li><strong>Akiem Haye</strong><span>Head of Production</span></li>
-            </ul>
+            <p className="ambition"><span className="eyebrow">Our ambition</span>Build the biggest competitive 1v1 league in Europe.</p>
           </div>
           <div className="about-visual">
-            <Image src="/images/brand/road-to-the-top.jpg" alt="The UDFN pathway: The League (Discover & Develop), City Tours and Undisputed (Elite Competition), Search For A Star (The Pinnacle)." width={1600} height={1979} sizes="(max-width: 760px) 100vw, 45vw" />
+            <Image src="/images/photos/league-night-layup.jpg" alt="A UDFN 1v1 game: a player rises for a layup in front of a packed sideline." width={1438} height={1080} sizes="(max-width: 760px) 100vw, 45vw" />
+            <Image src="/images/photos/undisputed-03-winner.jpg" alt="An Undisputed winner receives the cheque on court." width={2048} height={1363} sizes="(max-width: 760px) 50vw, 22vw" />
           </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="pathway">
-        <div className="wrap">
-          <h2 id="pathway" className="eyebrow-title">The pathway</h2>
-          <ol className="pathway">
-            {[...site.properties].sort((a, b) => a.order - b.order).map((p) => (
-              <li key={p.slug}><span className="eyebrow">{p.stage}</span><Link href={`/events/${p.slug}`}>{p.name}</Link><span className="muted">{p.tagline}</span></li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <RoadToTheTop properties={[...site.properties].sort((a, b) => a.order - b.order)} />
 
       <section className="section" aria-labelledby="rules">
         <div className="wrap">
