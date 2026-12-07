@@ -10,8 +10,10 @@ function startIso(e: UdfnEvent): string {
   const m = e.time.match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);
   let h = m ? Number(m[1]) % 12 : 12; if (m && m[3].toUpperCase() === "PM") h += 12;
   const mm = m?.[2] || "00";
-  const month = Number(e.date.slice(5, 7));
-  const offset = month >= 4 && month <= 10 ? "+01:00" : "+00:00";
+  // London's UTC offset on that day (GMT or BST), resolved by the platform's time zone data.
+  const name = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", timeZoneName: "shortOffset" })
+    .formatToParts(new Date(`${e.date}T12:00:00Z`)).find((p) => p.type === "timeZoneName")?.value || "GMT";
+  const offset = name === "GMT" ? "+00:00" : `+${String(Number(name.replace("GMT", ""))).padStart(2, "0")}:00`;
   return `${e.date}T${String(h).padStart(2, "0")}:${mm}:00${offset}`;
 }
 

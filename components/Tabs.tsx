@@ -12,7 +12,11 @@ export default function Tabs({ tabs, label }: { tabs: Tab[]; label: string }) {
   useEffect(() => {
     const sync = () => {
       const i = tabs.findIndex((t) => `#${t.id}` === window.location.hash);
-      if (i >= 0) setActive(i);
+      if (i >= 0) {
+        setActive(i);
+        // The hash names the tab, not an element: bring the tab list into view ourselves.
+        requestAnimationFrame(() => listRef.current?.scrollIntoView({ block: "start" }));
+      }
     };
     sync();
     window.addEventListener("hashchange", sync);
