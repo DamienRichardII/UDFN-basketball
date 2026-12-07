@@ -209,10 +209,10 @@
       "eligible": true,
       "excluded": false,
       "sheetColour": "FF00FF00",
-      "portrait": "",
+      "portrait": "/images/players/jordan.jpg",
       "portraitCandidate": "",
       "portraitFile": "Jordan.jpg",
-      "portraitStatus": "missing",
+      "portraitStatus": "confirmed",
       "videos": []
     },
     {
@@ -221,10 +221,10 @@
       "eligible": true,
       "excluded": false,
       "sheetColour": "FF00FF00",
-      "portrait": "",
+      "portrait": "/images/players/mo.jpg",
       "portraitCandidate": "",
       "portraitFile": "Mo.jpg",
-      "portraitStatus": "missing",
+      "portraitStatus": "confirmed",
       "videos": []
     },
     {
@@ -245,10 +245,10 @@
       "eligible": true,
       "excluded": false,
       "sheetColour": "FF00FF00",
-      "portrait": "",
-      "portraitCandidate": "/images/players/lanre.jpg",
+      "portrait": "/images/players/lanre.jpg",
+      "portraitCandidate": "",
       "portraitFile": "Lanre.jpg",
-      "portraitStatus": "pending",
+      "portraitStatus": "confirmed",
       "videos": []
     },
     {
@@ -257,10 +257,10 @@
       "eligible": true,
       "excluded": false,
       "sheetColour": "FF00FF00",
-      "portrait": "",
+      "portrait": "/images/players/shaq.jpg",
       "portraitCandidate": "",
       "portraitFile": "Shaq.jpg",
-      "portraitStatus": "missing",
+      "portraitStatus": "confirmed",
       "videos": []
     },
     {
@@ -269,10 +269,10 @@
       "eligible": true,
       "excluded": false,
       "sheetColour": "FF00FF00",
-      "portrait": "",
+      "portrait": "/images/players/emmy.jpg",
       "portraitCandidate": "",
       "portraitFile": "Emmy.jpg",
-      "portraitStatus": "missing",
+      "portraitStatus": "confirmed",
       "videos": []
     },
     {
@@ -281,10 +281,10 @@
       "eligible": true,
       "excluded": false,
       "sheetColour": "FF00FF00",
-      "portrait": "",
+      "portrait": "/images/players/hesi.jpg",
       "portraitCandidate": "",
       "portraitFile": "Hesi.jpg",
-      "portraitStatus": "missing",
+      "portraitStatus": "confirmed",
       "videos": []
     },
     {
@@ -293,10 +293,10 @@
       "eligible": true,
       "excluded": false,
       "sheetColour": "FF00FF00",
-      "portrait": "",
+      "portrait": "/images/players/ongu.jpg",
       "portraitCandidate": "",
       "portraitFile": "Ongu.jpg",
-      "portraitStatus": "missing",
+      "portraitStatus": "confirmed",
       "videos": []
     },
     {
@@ -305,10 +305,10 @@
       "eligible": true,
       "excluded": false,
       "sheetColour": "FF00FF00",
-      "portrait": "",
+      "portrait": "/images/players/bode.jpg",
       "portraitCandidate": "",
       "portraitFile": "Bode.jpg",
-      "portraitStatus": "missing",
+      "portraitStatus": "confirmed",
       "videos": []
     },
     {
@@ -317,10 +317,10 @@
       "eligible": true,
       "excluded": false,
       "sheetColour": "FF00FF00",
-      "portrait": "",
+      "portrait": "/images/players/louis.jpg",
       "portraitCandidate": "",
       "portraitFile": "Louis.jpg",
-      "portraitStatus": "missing",
+      "portraitStatus": "confirmed",
       "videos": []
     },
     {
@@ -999,10 +999,10 @@
       "id": "undisputed-03",
       "title": "Undisputed 03 — Official Trailer",
       "property": "undisputed",
-      "src": "",
+      "src": "/media/video/undisputed-03-trailer.mp4",
       "youtubeId": "",
-      "poster": "/images/photos/undisputed-03-drive.jpg",
-      "note": "Source file is in Drive (Event Trailers / Undisputed 03 Trailer.mp4, 349 MB)."
+      "poster": "/media/video/undisputed-03-trailer.jpg",
+      "note": ""
     },
     {
       "id": "sfas-vol-2-trailer",
