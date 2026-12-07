@@ -22,6 +22,8 @@ type Props = {
   newLabel?: string;
   onChange?: (rows: Row[]) => void;
   intro?: React.ReactNode;
+  /** Display order for the list, when it differs from the database order. */
+  sortRows?: (rows: Row[]) => Row[];
 };
 
 export default function Collection(p: Props) {
@@ -49,8 +51,10 @@ export default function Collection(p: Props) {
 
   const shown = useMemo(() => {
     const s = q.trim().toLowerCase();
-    if (!s) return rows;
-    return rows.filter((r) => JSON.stringify(r).toLowerCase().includes(s));
+    const base = p.sortRows ? p.sortRows(rows) : rows;
+    if (!s) return base;
+    return base.filter((r) => JSON.stringify(r).toLowerCase().includes(s));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows, q]);
 
   function open(r: Row | null) {
@@ -120,7 +124,7 @@ export default function Collection(p: Props) {
               {!isNew && p.actions && <div className="adm-actions">{p.actions(edit, async () => { await reload(); const { data } = await sb.from(table).select("*").eq(pk, edit[pk]).single(); if (data) setEdit(data); }, notify)}</div>}
               <div className="adm-grid">
                 {p.fields.map((f) => (
-                  <FieldInput key={f.k} f={f} sb={sb} isNew={isNew} value={edit[f.k]} onChange={(v) => setEdit((cur) => ({ ...cur!, [f.k]: v }))} />
+                  <FieldInput key={f.k} f={f} sb={sb} isNew={isNew} value={edit[f.k]} onChange={(v) => setEdit((cur) => ({ ...cur!, [f.k]: v }))} setField={(k, v) => setEdit((cur) => ({ ...cur!, [k]: v }))} />
                 ))}
               </div>
               <div className="adm-form__foot">
