@@ -32,4 +32,6 @@ export interface Partner { name: string; logo: string; url?: string }
 export interface SiteData {
   version: number; settings: Settings; properties: Property[]; events: UdfnEvent[];
   players: Player[]; matches: Match[]; trailers: Trailer[]; interviews: Video[]; partners: Partner[];
+  /** Most recent UDFN games on YouTube, shown first under "Watch the games" on the home page. */
+  latestGames?: Video[];
 }

@@ -13,7 +13,7 @@ export default async function Home() {
   const props = [...site.properties].sort((a, b) => a.order - b.order);
   const next = upcoming(site.events)[0];
   const trailer = site.trailers.find((t) => t.id === site.settings.featuredTrailerId);
-  const latest = props.map((p) => p.videos?.[0]).filter((v): v is NonNullable<typeof v> => !!v).slice(0, 3);
+  const latest = (site.latestGames?.length ? site.latestGames : props.map((p) => p.videos?.[0]).filter((v): v is NonNullable<typeof v> => !!v)).slice(0, 3);
 
   return (
     <>

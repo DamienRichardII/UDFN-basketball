@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const preview = (process.env.SITE_MODE || "preview") !== "live";
 
 const config: NextConfig = {
-  images: { formats: ["image/avif", "image/webp"], localPatterns: [{ pathname: "/images/**" }, { pathname: "/media/**" }] },
+  images: { formats: ["image/avif", "image/webp"], localPatterns: [{ pathname: "/images/**" }, { pathname: "/media/**" }], remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }] },
   poweredByHeader: false,
   async headers() {
     const base = [
