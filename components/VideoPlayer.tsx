@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Play } from "./Icons";
 
 /** Click-to-play trailer: nothing loads (and nothing plays, no sound) until the visitor asks for it. */
-export default function VideoPlayer({ title, src, youtubeId, poster, fallbackHref }: { title: string; src?: string; youtubeId?: string; poster: string; fallbackHref?: string }) {
+export default function VideoPlayer({ title, src, youtubeId, poster, fallbackHref, sizes = "(max-width: 900px) 100vw, 66vw" }: { title: string; src?: string; youtubeId?: string; poster: string; fallbackHref?: string; sizes?: string }) {
   const [playing, setPlaying] = useState(false);
   const playable = !!(src || youtubeId);
   return (
@@ -17,7 +17,7 @@ export default function VideoPlayer({ title, src, youtubeId, poster, fallbackHre
           <video src={src} controls autoPlay playsInline preload="metadata" poster={poster} aria-label={title} />
         ) : (
           <>
-            <Image src={poster} alt="" fill sizes="(max-width: 900px) 100vw, 66vw" unoptimized={poster.startsWith("http")} />
+            <Image src={poster} alt="" fill sizes={sizes} unoptimized={poster.startsWith("http") && !poster.startsWith("https://i.ytimg.com/")} />
             {playable ? (
               <button className="video__play" onClick={() => setPlaying(true)}>
                 <span className="video__play-icon"><Play /></span>
