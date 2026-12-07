@@ -319,7 +319,7 @@ function LeaderboardTab({ sb }: { sb: SupabaseClient }) {
         <div className="adm-table-wrap">
           <table className="adm-table">
             <thead><tr><th>#</th><th>Player</th><th>W</th><th>L</th><th>Win %</th></tr></thead>
-            <tbody>{ranked.map((b) => <tr key={b.slug}><td>{b.pos}{b.tied ? "=" : ""}</td><td>{b.name}</td><td>{b.wins}</td><td>{b.losses}</td><td>{b.win_pct}%</td></tr>)}</tbody>
+            <tbody>{ranked.map((b) => <tr key={b.slug}><td>{b.pos}</td><td>{b.name}</td><td>{b.wins}</td><td>{b.losses}</td><td>{b.win_pct}%</td></tr>)}</tbody>
           </table>
         </div>
       </section>

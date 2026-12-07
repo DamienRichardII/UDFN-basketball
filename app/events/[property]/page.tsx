@@ -49,7 +49,7 @@ export default async function PropertyPage({ params }: Params) {
   if (p.videos?.length) tabs.push({ id: "watch", label: "Watch", content: <WatchGrid videos={p.videos} youtube={site.settings.youtube} /> });
   if (games.length) tabs.push({ id: "games", label: `Results (${games.length})`, content: <MatchList matches={games} players={site.players} /> });
   if (trailers.length) tabs.push({
-    id: "highlights", label: "Highlights",
+    id: "trailers", label: "Trailers",
     content: <div className="video-grid">{trailers.map((t) => <VideoPlayer key={t.id} title={t.title} src={t.src} youtubeId={t.youtubeId} poster={t.poster} fallbackHref={site.settings.youtube} />)}</div>,
   });
   if (site.interviews.length) tabs.push({ id: "interviews", label: "Interviews", content: <div className="video-grid">{site.interviews.map((v) => <VideoPlayer key={v.title} title={v.title} src={v.src} youtubeId={v.youtubeId} poster={v.poster || p.image} />)}</div> });

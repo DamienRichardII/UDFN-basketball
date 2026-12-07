@@ -52,3 +52,10 @@ Ouvre https://udfn-basketball.vercel.app/admin, connecte-toi avec info@udfnbaske
 - Le navigateur ne connaît que la clé publique (publishable). Chaque écriture est vérifiée par la base de données (RLS) : seule l'adresse inscrite dans la table `admins`, avec un e-mail confirmé, peut écrire.
 - Pour ajouter un autre administrateur plus tard, lance dans le SQL Editor : `insert into public.admins (email) values ('autre@exemple.com');`, puis ajoute aussi cette adresse dans `lib/supabaseBrowser.ts` (ADMIN_EMAILS).
 - La règle des brouillons ne change pas : rien n'est publié automatiquement.
+
+## Recevoir les messages Contact par e-mail (Resend, à faire avec le nom de domaine)
+Les messages du formulaire sont déjà enregistrés dans Supabase (onglet Messages de l'admin). L'e-mail de copie est prêt dans le code (`app/api/contact/route.ts`) et reste inactif tant que la clé n'est pas posée :
+1. Crée un compte sur resend.com, puis Domains > Add domain > `udfnbasketball.com`. Ajoute chez le registrar les enregistrements DNS affichés (SPF, DKIM) et attends le statut « Verified ».
+2. API Keys > Create API key (droit « Sending access »).
+3. Sur Vercel et Railway, ajoute les variables serveur (jamais en `NEXT_PUBLIC_`) : `RESEND_API_KEY` = la clé, `CONTACT_FROM` = par exemple `UDFN Website <website@udfnbasketball.com>`, et si besoin `CONTACT_TO` (par défaut info@udfnbasketball.com).
+4. Redéploie, puis envoie un message test : il arrive dans Messages et par e-mail, avec « Répondre » vers l'adresse du visiteur.

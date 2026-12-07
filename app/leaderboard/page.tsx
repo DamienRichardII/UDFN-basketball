@@ -26,7 +26,7 @@ export default async function Leaderboard() {
           <tbody>
             {rows.map((r) => (
               <tr key={r.player.slug}>
-                <td className="num pos">{r.tied ? <abbr title="Joint position">={r.position}</abbr> : r.position}</td>
+                <td className="num pos">{r.position}</td>
                 <td>
                   <Link href={`/players/${r.player.slug}`} className="lb-player">
                     <span className="lb-avatar"><Portrait player={r.player} sizes="40px" /></span>
