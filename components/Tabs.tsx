@@ -10,8 +10,13 @@ export default function Tabs({ tabs, label }: { tabs: Tab[]; label: string }) {
   const [bar, setBar] = useState<{ x: number; w: number } | null>(null);
 
   useEffect(() => {
-    const i = tabs.findIndex((t) => `#${t.id}` === window.location.hash);
-    if (i >= 0) setActive(i);
+    const sync = () => {
+      const i = tabs.findIndex((t) => `#${t.id}` === window.location.hash);
+      if (i >= 0) setActive(i);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
   }, [tabs]);
 
   useLayoutEffect(() => {

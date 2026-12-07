@@ -25,6 +25,7 @@ export default async function EventPage({ params }: Params) {
     <section className="section page-top">
       <div className="wrap">
         <Link href={`/events/${p.slug}`} className="back"><span aria-hidden="true">←</span> Back to {p.shortName || p.name}</Link>
+        {e.status === "draft" && <p className="draft-banner">Draft: visible on the private preview only. It will not appear on the live site until it is published.</p>}
         <div className="event-layout">
           <div className="event-poster"><Image src={e.image} alt={`${e.title} poster`} width={1400} height={1732} sizes="(max-width: 760px) 100vw, 40vw" priority /></div>
           <div className="event-info">

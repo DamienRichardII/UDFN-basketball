@@ -3,8 +3,8 @@
   "settings": {
     "siteName": "UDFN Basketball",
     "slogan": "Every Player Has A Road To The Top",
-    "signature": "Compete. Culture. Community.",
-    "email": "udfn.basketball@gmail.com",
+    "signature": "Home of UK 1v1 Basketball",
+    "email": "info@udfnbasketball.com",
     "instagram": "https://www.instagram.com/udfn_basketball/",
     "instagramHandle": "@udfn_basketball",
     "youtube": "https://www.youtube.com/@UDFN_BASKETBALL",
@@ -17,26 +17,33 @@
     {
       "slug": "the-league",
       "name": "The League",
-      "tagline": "Get Discovered. Warm Your Name.",
-      "short": "Get discovered.",
+      "tagline": "Get Discovered. Earn Your Name.",
+      "short": "Get discovered. Earn your name.",
       "intro": "The League is UDFN's entry point: an event for newer players to get discovered and start their road to the top.",
-      "image": "/images/photos/undisputed-03-drive-2.jpg",
-      "imagePosition": "55% 40%",
+      "image": "/images/photos/league-night-drive.jpg",
+      "imagePosition": "50% 45%",
       "eventType": "The League",
       "order": 1,
-      "stage": "Discover & Develop"
-    },
-    {
-      "slug": "city-tours",
-      "name": "City Tours",
-      "tagline": "Represent Your City.",
-      "short": "Represent your city.",
-      "intro": "City Tours puts UDFN up against different cities and other 1v1 platforms. Players step up to represent their city.",
-      "image": "/images/photos/crowd-hype.jpg",
-      "imagePosition": "50% 40%",
-      "eventType": "City Tours",
-      "order": 2,
-      "stage": "Elite Competition"
+      "stage": "Discover & Develop",
+      "accent": "yellow",
+      "videos": [
+        {
+          "title": "The UK's first ever 1v1 league | Episode 1",
+          "youtubeId": "JMQ2xYNi0CY"
+        },
+        {
+          "title": "The quickest hooper you've never heard of | Episode 2",
+          "youtubeId": "_nRLSo2wgY8"
+        },
+        {
+          "title": "The league's most dominant player meets his match | Episode 4",
+          "youtubeId": "N2EN63dez_c"
+        },
+        {
+          "title": "Workout warrior vs D1 hooper | Season finale, part 1",
+          "youtubeId": "lvUPcYxIDBw"
+        }
+      ]
     },
     {
       "slug": "undisputed",
@@ -47,9 +54,59 @@
       "image": "/images/photos/undisputed-03-drive.jpg",
       "imagePosition": "45% 35%",
       "eventType": "Undisputed",
+      "order": 2,
+      "stage": "Elite Competition",
+      "trailerId": "undisputed-03",
+      "accent": "red",
+      "videos": [
+        {
+          "title": "NCAA D1 hooper vs London's shiftiest hooper | London's Undisputed 01",
+          "youtubeId": "77SfXjgMayU"
+        },
+        {
+          "title": "The most ridiculous 1v1 shooting performance | London's Undisputed 01",
+          "youtubeId": "JfCB2aw579I"
+        },
+        {
+          "title": "The most physical UK 1v1 ever | London's Undisputed 01",
+          "youtubeId": "1WcuN8N3rh0"
+        },
+        {
+          "title": "Teammates turned rivals: Lanre vs Mayo | London's Undisputed 01",
+          "youtubeId": "oiZjYtgWrHA"
+        }
+      ]
+    },
+    {
+      "slug": "city-tours",
+      "name": "City Tours",
+      "tagline": "Represent Your City.",
+      "short": "Represent your city.",
+      "intro": "City Tours puts UDFN up against different cities and other 1v1 platforms. Players step up to represent their city.",
+      "image": "/images/photos/league-night-hype.jpg",
+      "imagePosition": "50% 35%",
+      "eventType": "City Tours",
       "order": 3,
       "stage": "Elite Competition",
-      "trailerId": "undisputed-03"
+      "accent": "teal",
+      "videos": [
+        {
+          "title": "UK's toughest shot maker vs Spain's most viral hooper",
+          "youtubeId": "qBInBL5k5Kk"
+        },
+        {
+          "title": "UK 1v1 star clashes with Spanish pro",
+          "youtubeId": "uosbh6IAiv0"
+        },
+        {
+          "title": "UK's shiftiest hooper vs Spain's most viral hooper",
+          "youtubeId": "1YdGvgU1Dms"
+        },
+        {
+          "title": "Taking on Coventry's best young talent",
+          "youtubeId": "-HRa9_gXPbg"
+        }
+      ]
     },
     {
       "slug": "sfas",
@@ -62,7 +119,22 @@
       "imagePosition": "50% 25%",
       "eventType": "SFAS",
       "order": 4,
-      "stage": "The Pinnacle"
+      "stage": "The Pinnacle",
+      "accent": "gold",
+      "videos": [
+        {
+          "title": "1v1 of the year: Nasir Core vs the best UK 1v1 hooper",
+          "youtubeId": "Pl3UMDQ4d8s"
+        },
+        {
+          "title": "Uncle Skoob vs Splashy",
+          "youtubeId": "TeRWDePzBb0"
+        },
+        {
+          "title": "Moon's official UK 1v1 debut: Jordan vs Moon",
+          "youtubeId": "ndQrndDazIY"
+        }
+      ]
     }
   ],
   "events": [
@@ -911,60 +983,12 @@
       "logo": "/images/partners/bouncewear.png"
     },
     {
-      "name": "Kortsiide",
-      "logo": "/images/partners/kortsiide.png"
-    },
-    {
-      "name": "Jordan",
-      "logo": "/images/partners/jordan.png"
-    },
-    {
-      "name": "Joosy",
-      "logo": "/images/partners/joosy.png"
-    },
-    {
       "name": "The Minimum Brand",
       "logo": "/images/partners/the-minimum-brand.png"
     },
     {
-      "name": "The Corporate Network",
-      "logo": "/images/partners/the-corporate-network.png"
-    },
-    {
-      "name": "4ATHLETES",
-      "logo": "/images/partners/4athletes.png"
-    },
-    {
-      "name": "Soulfood",
-      "logo": "/images/partners/soulfood.png"
-    },
-    {
-      "name": "SBB",
-      "logo": "/images/partners/sbb.png"
-    },
-    {
       "name": "AND1",
       "logo": "/images/partners/and1.png"
-    },
-    {
-      "name": "GameonActive",
-      "logo": "/images/partners/gameonactive.png"
-    },
-    {
-      "name": "Trenchwork Sports",
-      "logo": "/images/partners/trenchwork-sports.png"
-    },
-    {
-      "name": "Central London Alliance",
-      "logo": "/images/partners/central-london-alliance.png"
-    },
-    {
-      "name": "London 3x3",
-      "logo": "/images/partners/london-3x3.png"
-    },
-    {
-      "name": "London Sports Festival",
-      "logo": "/images/partners/london-sports-festival.png"
     }
   ]
 }

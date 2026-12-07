@@ -6,6 +6,7 @@ import { getSite, formatDate, upcoming } from "@/lib/content";
 import Tabs, { type Tab } from "@/components/Tabs";
 import VideoPlayer from "@/components/VideoPlayer";
 import MatchList from "@/components/MatchList";
+import WatchGrid from "@/components/WatchGrid";
 import { Arrow } from "@/components/Icons";
 
 type Params = { params: Promise<{ property: string }> };
@@ -45,7 +46,8 @@ export default async function PropertyPage({ params }: Params) {
       </div>
     ),
   }];
-  if (games.length) tabs.push({ id: "games", label: "Games", content: <MatchList matches={games} players={site.players} /> });
+  if (p.videos?.length) tabs.push({ id: "watch", label: "Watch", content: <WatchGrid videos={p.videos} youtube={site.settings.youtube} /> });
+  if (games.length) tabs.push({ id: "games", label: `Results (${games.length})`, content: <MatchList matches={games} players={site.players} /> });
   if (trailers.length) tabs.push({
     id: "highlights", label: "Highlights",
     content: <div className="video-grid">{trailers.map((t) => <VideoPlayer key={t.id} title={t.title} src={t.src} youtubeId={t.youtubeId} poster={t.poster} fallbackHref={site.settings.youtube} />)}</div>,
@@ -69,7 +71,7 @@ export default async function PropertyPage({ params }: Params) {
 
   return (
     <>
-      <section className="prop-hero">
+      <section className={`prop-hero accent-${p.accent || "yellow"}`}>
         <div className="prop-hero__media" aria-hidden="true">
           <Image src={p.image} alt="" fill priority sizes="100vw" style={{ objectPosition: p.imagePosition }} />
         </div>
@@ -78,7 +80,10 @@ export default async function PropertyPage({ params }: Params) {
           <h1 className="display">{p.shortName || p.name}{p.slug === "sfas" && <span className="star" aria-hidden="true">★</span>}</h1>
           {p.shortName && <p className="eyebrow">{p.name}</p>}
           <p className="prop-hero__tag">{p.tagline}</p>
-          <Link href="/tickets" className="btn btn-primary">Book tickets <Arrow /></Link>
+          <div className="hero__cta">
+            <Link href={events[0] ? `/tickets?event=${events[0].slug}` : "/tickets"} className="btn btn-primary">Book tickets <Arrow /></Link>
+            {p.videos?.length ? <a href="#watch" className="btn btn-ghost">Watch games</a> : null}
+          </div>
         </div>
       </section>
       {featured && (

@@ -1,7 +1,7 @@
 import type { Match, Player } from "./types";
 
 export interface Row {
-  player: Player; wins: number; losses: number; games: number;
+  player: Player; wins: number; losses: number; games: number; winPct: number;
   position: number; tied: boolean;
 }
 export interface Board { rows: Row[]; tieAtCutoff: Row[] | null }
@@ -12,7 +12,8 @@ export function recordFor(slug: string, matches: Match[]) {
     if (m.winner === slug) wins++;
     else if (m.loser === slug) losses++;
   }
-  return { wins, losses, games: wins + losses };
+  const games = wins + losses;
+  return { wins, losses, games, winPct: games ? Math.round((wins / games) * 100) : 0 };
 }
 
 /**

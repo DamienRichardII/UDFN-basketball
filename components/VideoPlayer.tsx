@@ -17,7 +17,7 @@ export default function VideoPlayer({ title, src, youtubeId, poster, fallbackHre
           <video src={src} controls autoPlay playsInline preload="metadata" poster={poster} aria-label={title} />
         ) : (
           <>
-            <Image src={poster} alt="" fill sizes="(max-width: 900px) 100vw, 66vw" />
+            <Image src={poster} alt="" fill sizes="(max-width: 900px) 100vw, 66vw" unoptimized={poster.startsWith("http")} />
             {playable ? (
               <button className="video__play" onClick={() => setPlaying(true)}>
                 <span className="video__play-icon"><Play /></span>

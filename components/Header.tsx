@@ -43,7 +43,7 @@ export default function Header({ settings }: { settings: Settings }) {
     <header className="site-header">
       <div className="wrap header-inner">
         <Link href="/" className="brand" aria-label="UDFN Basketball — home">
-          <Image src="/images/brand/udfn-logo-secondary.png" alt="UDFN Basketball" width={120} height={27} priority />
+          <Image src="/images/brand/udfn-logo-white-rings.png" alt="UDFN Basketball" width={120} height={32} priority />
         </Link>
         <nav aria-label="Main" className={open ? "main-nav is-open" : "main-nav"} id="main-nav">
           <ul ref={navRef}>

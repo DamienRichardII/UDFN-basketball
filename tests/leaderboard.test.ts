@@ -46,3 +46,8 @@ test("seed data matches the brief's top 10", () => {
   ]);
   assert.equal(tieAtCutoff, null);
 });
+
+test("rows carry wins, losses and a rounded win percentage", () => {
+  const { rows } = buildLeaderboard([P("a"), P("x", false)], [M("a", "x"), M("a", "x"), M("x", "a")]);
+  assert.deepEqual([rows[0].wins, rows[0].losses, rows[0].winPct], [2, 1, 67]);
+});
