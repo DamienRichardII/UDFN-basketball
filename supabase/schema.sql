@@ -153,3 +153,50 @@ revoke insert, update, delete, truncate on all tables in schema public from anon
 grant select on public.site_settings, public.properties, public.events, public.players,
                 public.matches, public.trailers, public.partners, public.leaderboard to anon, authenticated;
 grant insert on public.contact_enquiries to anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Admin (page /admin). Run this whole file again after updating: it is idempotent.
+-- Only emails listed in public.admins, signed in with Supabase Auth and with a confirmed email,
+-- can write. Everyone else keeps the read-only rules above.
+-- ---------------------------------------------------------------------------
+
+-- Columns used by the site since the first schema.
+alter table public.properties add column if not exists events_image text;
+alter table public.properties add column if not exists events_image_position text;
+alter table public.site_settings add column if not exists latest_games jsonb not null default '[]'::jsonb;  -- [{title, youtubeId}]
+alter table public.site_settings add column if not exists interviews jsonb;                                 -- [{title, youtubeId}]
+alter table public.contact_enquiries add column if not exists handled boolean not null default false;
+
+create table if not exists public.admins (email text primary key check (email = lower(email)));
+alter table public.admins enable row level security;  -- no policy: not readable or writable with the public key
+insert into public.admins (email) values ('info@udfnbasketball.com') on conflict do nothing;
+
+-- True only for a signed-in user whose confirmed email is in public.admins.
+create or replace function public.is_admin() returns boolean
+language sql stable security definer set search_path = public, auth as $$
+  select exists (
+    select 1 from auth.users u join public.admins a on a.email = lower(u.email)
+    where u.id = auth.uid() and u.email_confirmed_at is not null
+  );
+$$;
+revoke all on function public.is_admin() from public;
+grant execute on function public.is_admin() to anon, authenticated;
+
+do $$
+declare t text;
+begin
+  foreach t in array array['site_settings','properties','events','players','matches','trailers','partners','contact_enquiries'] loop
+    execute format('drop policy if exists "admin all" on public.%I', t);
+    execute format('create policy "admin all" on public.%I for all to authenticated using (public.is_admin()) with check (public.is_admin())', t);
+    execute format('grant select, insert, update, delete on public.%I to authenticated', t);
+  end loop;
+end $$;
+
+-- Images uploaded from the admin (event covers, partner logos): public bucket, admin-only writes.
+insert into storage.buckets (id, name, public) values ('media', 'media', true) on conflict (id) do update set public = true;
+drop policy if exists "media admin insert" on storage.objects;
+drop policy if exists "media admin update" on storage.objects;
+drop policy if exists "media admin delete" on storage.objects;
+create policy "media admin insert" on storage.objects for insert to authenticated with check (bucket_id = 'media' and public.is_admin());
+create policy "media admin update" on storage.objects for update to authenticated using (bucket_id = 'media' and public.is_admin());
+create policy "media admin delete" on storage.objects for delete to authenticated using (bucket_id = 'media' and public.is_admin());

@@ -51,6 +51,7 @@ export async function readFromSupabase(fallback: SiteData, withDrafts: boolean):
       slug: p.slug, name: p.name, shortName: orUndef(p.short_name), tagline: p.tagline, short: p.short, intro: p.intro,
       image: p.image, imagePosition: orUndef(p.image_position), eventType: p.event_type, order: p.sort_order, stage: p.stage,
       trailerId: orUndef(p.trailer_id), accent: orUndef(p.accent), videos: p.videos ?? [],
+      eventsImage: orUndef(p.events_image), eventsImagePosition: orUndef(p.events_image_position),
     })),
     events: events.map((e) => ({
       id: e.id, slug: e.slug, property: e.property, title: e.title, kicker: orUndef(e.kicker), date: e.date, time: e.time ?? "",
@@ -68,5 +69,7 @@ export async function readFromSupabase(fallback: SiteData, withDrafts: boolean):
       id: t.id, title: t.title, property: t.property ?? "", src: t.src ?? "", youtubeId: t.youtube_id ?? "", poster: t.poster ?? "", note: t.note ?? "",
     })),
     partners: partners.map((p) => ({ name: p.name, logo: p.logo, url: orUndef(p.url) })),
+    latestGames: Array.isArray(s?.latest_games) && s.latest_games.length ? s.latest_games : fallback.latestGames,
+    interviews: Array.isArray(s?.interviews) ? s.interviews : fallback.interviews,
   };
 }
