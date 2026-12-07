@@ -303,6 +303,12 @@ function LeaderboardTab({ sb }: { sb: SupabaseClient }) {
   const [tick, setTick] = useState(0);
   useEffect(() => { sb.from("leaderboard").select("*").then(({ data }) => setBoard(data ?? [])); }, [sb, tick]);
   const playerOptions = players.map((p) => ({ value: p.slug, label: p.name }));
+  // Same rule as the public leaderboard (lib/leaderboard.ts): equal wins and games played share a position.
+  const ranked: Row[] = board.map((b, i): Row => ({ ...b, games: Number(b.wins) + Number(b.losses), pos: i + 1, tied: false }));
+  ranked.forEach((r, i) => {
+    const prev = ranked[i - 1];
+    if (prev && Number(prev.wins) === Number(r.wins) && prev.games === r.games) { r.pos = prev.pos; r.tied = true; prev.tied = true; }
+  });
   const name = (slug: string) => players.find((p) => p.slug === slug)?.name ?? slug;
 
   return (
@@ -313,7 +319,7 @@ function LeaderboardTab({ sb }: { sb: SupabaseClient }) {
         <div className="adm-table-wrap">
           <table className="adm-table">
             <thead><tr><th>#</th><th>Player</th><th>W</th><th>L</th><th>Win %</th></tr></thead>
-            <tbody>{board.map((b, i) => <tr key={b.slug}><td>{i + 1}</td><td>{b.name}</td><td>{b.wins}</td><td>{b.losses}</td><td>{b.win_pct}%</td></tr>)}</tbody>
+            <tbody>{ranked.map((b) => <tr key={b.slug}><td>{b.pos}{b.tied ? "=" : ""}</td><td>{b.name}</td><td>{b.wins}</td><td>{b.losses}</td><td>{b.win_pct}%</td></tr>)}</tbody>
           </table>
         </div>
       </section>

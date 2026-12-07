@@ -69,7 +69,7 @@ export async function readFromSupabase(fallback: SiteData, withDrafts: boolean):
       id: t.id, title: t.title, property: t.property ?? "", src: t.src ?? "", youtubeId: t.youtube_id ?? "", poster: t.poster ?? "", note: t.note ?? "",
     })),
     partners: partners.map((p) => ({ name: p.name, logo: p.logo, url: orUndef(p.url) })),
-    latestGames: Array.isArray(s?.latest_games) && s.latest_games.length ? s.latest_games : fallback.latestGames,
+    latestGames: Array.isArray(s?.latest_games) ? s.latest_games : fallback.latestGames,
     interviews: Array.isArray(s?.interviews) ? s.interviews : fallback.interviews,
   };
 }
