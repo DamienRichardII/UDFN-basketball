@@ -1008,9 +1008,9 @@
       "id": "sfas-vol-2-trailer",
       "title": "Search For A Star Vol. 2 — Trailer",
       "property": "sfas",
-      "src": "",
-      "youtubeId": "UA9Semf56N8",
-      "poster": "https://i.ytimg.com/vi/UA9Semf56N8/maxresdefault.jpg",
+      "src": "/media/video/sfas-vol-2-trailer.mp4",
+      "youtubeId": "",
+      "poster": "/media/video/sfas-vol-2-trailer.jpg",
       "note": ""
     },
     {
@@ -1026,9 +1026,9 @@
       "id": "city-tours-trailer",
       "title": "City Tours: London vs Barcelona — Trailer",
       "property": "city-tours",
-      "src": "",
-      "youtubeId": "I7DMg9lOrh4",
-      "poster": "https://i.ytimg.com/vi/I7DMg9lOrh4/maxresdefault.jpg",
+      "src": "/media/video/city-tours-trailer.mp4",
+      "youtubeId": "",
+      "poster": "/media/video/city-tours-trailer.jpg",
       "note": ""
     },
     {
