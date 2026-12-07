@@ -36,6 +36,14 @@ Checks: `npm run typecheck` and `npm test` (leaderboard ranking rules).
   They play inside the site (youtube-nocookie) only when the visitor presses play.
 - Property colours: `accent` = `yellow` | `red` | `teal` | `gold`.
 
+## Supabase (optional)
+
+Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to read content from Supabase; otherwise, or if Supabase
+is unreachable, the site reads `data/seed.json`. Create the tables with `supabase/schema.sql`, then load `supabase/seed.sql`.
+Row Level Security lets the public key read published content only and insert contact enquiries. `SUPABASE_SECRET_KEY`
+(server-only) lets the private preview show Draft events. Regenerate the seed after editing the JSON:
+`python3 supabase/gen_seed.py data/seed.json > supabase/seed.sql`.
+
 ## Private preview gate
 
 With `SITE_MODE=preview` and `PREVIEW_PASSWORD` set, every request needs HTTP Basic auth

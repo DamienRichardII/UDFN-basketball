@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function EventPage({ params }: Params) {
   const { property, event } = await params;
-  const site = getSite();
+  const site = await getSite();
   const e = site.events.find((x) => x.slug === event && x.property === property);
   if (!e) notFound();
   const p = site.properties.find((x) => x.slug === e.property)!;

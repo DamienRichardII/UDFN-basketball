@@ -21,7 +21,7 @@ export const viewport: Viewport = { themeColor: "#050505" };
 export const dynamic = "force-dynamic";
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { settings } = readData();
+  const { settings } = await readData();
   return (
     <html lang="en-GB" className={`${display.variable} ${body.variable}`}>
       <body>
