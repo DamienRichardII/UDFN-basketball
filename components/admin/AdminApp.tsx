@@ -273,20 +273,27 @@ function VideosTab({ sb }: { sb: SupabaseClient }) {
       <Collection
         sb={sb} table="trailers" pk="id" title="Trailers" newLabel="+ New trailer"
         order={{ column: "id" }}
+        sortRows={(rows) => [...rows].sort((a, b) => (a.property || "").localeCompare(b.property || "") || (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.id.localeCompare(b.id))}
         label={(r) => r.title}
-        sub={(r) => r.youtube_id ? `YouTube ${r.youtube_id}` : "No video yet"}
-        blank={() => ({ id: "", title: "", property: "", youtube_id: "", src: "", poster: "", note: "" })}
+        sub={(r) => `${PROPERTY_OPTIONS.find((o) => o.value === r.property)?.label ?? "No property"} · ${r.src ? "Video file" : r.youtube_id ? `YouTube ${r.youtube_id}` : "No video yet"}${r.sort_order ? ` · order ${r.sort_order}` : ""}`}
+        blank={() => ({ id: "", title: "", property: "sfas", youtube_id: "", src: "", poster: "", note: "", sort_order: 0 })}
         prepare={(r, isNew) => {
           if (isNew) { r.id = slugify(r.id || r.title); if (!r.id) return "Give the trailer a title."; }
           if (r.property === "") r.property = null;
+          if (!r.src && !r.youtube_id) return "Add a video: upload a file or paste a YouTube link.";
+          if (!r.poster && !r.src && r.youtube_id) r.poster = `https://i.ytimg.com/vi/${r.youtube_id}/maxresdefault.jpg`;
+          if (!r.poster) return "Add a poster image (or use “Use current frame as poster” under the video).";
           return r;
         }}
+        intro={<p className="muted small adm-intro">Each trailer shows in the <strong>Trailers</strong> tab of its property page. Use <strong>either</strong> an uploaded video file (MP4, up to 50 MB) <strong>or</strong> a YouTube link; if both are filled, the uploaded file plays. Lower <strong>Order</strong> numbers show first. Delete a trailer to take it off the site.</p>}
         fields={[
           { k: "title", label: "Title", required: true, full: true },
+          { k: "property", label: "Property", type: "select", required: true, options: PROPERTY_OPTIONS },
+          { k: "sort_order", label: "Order (1 = first)", type: "number" },
+          { k: "src", label: "Video file", type: "video", folder: "trailers" },
+          { k: "youtube_id", label: "…or YouTube link", type: "youtube", placeholder: "https://www.youtube.com/watch?v=…", full: true },
+          { k: "poster", label: "Poster image (shown before play)", type: "image", folder: "trailers" },
           { k: "id", label: "Id", createOnly: true, hint: "Filled from the title if left empty." },
-          { k: "property", label: "Property", type: "select", options: PROPERTY_OPTIONS },
-          { k: "youtube_id", label: "YouTube link or id", type: "youtube" },
-          { k: "poster", label: "Poster image", type: "image", folder: "trailers" },
           { k: "note", label: "Internal note (not shown)", type: "textarea", full: true },
         ]}
       />

@@ -595,3 +595,13 @@ main { position: relative; isolation: isolate; }
   .adm-search { width: 140px; }
 }
 .adm .btn-ghost, .adm button.btn-ghost { background: transparent; color: var(--white); }
+
+/* Admin: trailer video upload */
+.adm-video { display: grid; grid-template-columns: 220px 1fr; gap: 12px; align-items: start; }
+.adm-video__preview { width: 220px; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); background: #0b0b0b; }
+.adm-video__btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.adm-progress { width: 100%; max-width: 360px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.adm-progress > span { display: block; height: 100%; background: var(--yellow, #f1ce42); transition: width .2s; }
+.adm-ok { color: #7bd88f; font-size: .85rem; margin: 0; }
+.video__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 640px) { .adm-video { grid-template-columns: 1fr; } .adm-video__preview { width: 100%; } }

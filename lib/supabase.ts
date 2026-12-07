@@ -70,7 +70,7 @@ export async function readFromSupabase(fallback: SiteData, withDrafts: boolean):
       };
     }),
     matches: matches.map((m) => ({ id: m.id, order: m.sort_order, winner: m.winner, loser: m.loser, score: m.score, eventType: m.event_type })),
-    trailers: trailers.map((t) => ({
+    trailers: [...trailers].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)).map((t) => ({
       id: t.id, title: t.title, property: t.property ?? "", src: t.src ?? "", youtubeId: t.youtube_id ?? "", poster: t.poster ?? "", note: t.note ?? "",
     })),
     partners: partners.map((p) => ({ name: p.name, logo: p.logo, url: orUndef(p.url) })),

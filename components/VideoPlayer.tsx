@@ -10,14 +10,16 @@ export default function VideoPlayer({ title, src, youtubeId, poster, fallbackHre
   return (
     <figure className="video">
       <div className="video__frame">
-        {playing && youtubeId ? (
+        {playing && src ? (
+          <video src={src} controls autoPlay playsInline preload="metadata" poster={poster || undefined} aria-label={title} />
+        ) : playing && youtubeId ? (
           <iframe src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`} title={title}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
-        ) : playing && src ? (
-          <video src={src} controls autoPlay playsInline preload="metadata" poster={poster} aria-label={title} />
         ) : (
           <>
-            <Image src={poster} alt="" fill sizes={sizes} unoptimized={poster.startsWith("http") && !poster.startsWith("https://i.ytimg.com/")} />
+            {poster
+              ? <Image src={poster} alt="" fill sizes={sizes} unoptimized={poster.startsWith("http") && !poster.startsWith("https://i.ytimg.com/")} />
+              : src ? <video src={`${src}#t=1`} preload="metadata" muted playsInline aria-hidden="true" className="video__still" /> : null}
             {playable ? (
               <button className="video__play" onClick={() => setPlaying(true)}>
                 <span className="video__play-icon"><Play /></span>

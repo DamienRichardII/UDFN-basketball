@@ -87,8 +87,10 @@ create table if not exists public.trailers (
   src text default '',
   youtube_id text default '',
   poster text,
-  note text
+  note text,
+  sort_order int default 0
 );
+alter table public.trailers add column if not exists sort_order int default 0;
 
 create table if not exists public.partners (
   name text primary key,
@@ -194,6 +196,8 @@ end $$;
 
 -- Images uploaded from the admin (event covers, partner logos): public bucket, admin-only writes.
 insert into storage.buckets (id, name, public) values ('media', 'media', true) on conflict (id) do update set public = true;
+-- Trailer videos are uploaded here too: allow files up to 50 MB (the free plan's maximum).
+update storage.buckets set file_size_limit = 52428800 where id = 'media';
 drop policy if exists "media admin insert" on storage.objects;
 drop policy if exists "media admin update" on storage.objects;
 drop policy if exists "media admin delete" on storage.objects;
