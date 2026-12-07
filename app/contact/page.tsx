@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import PageBackdrop from "@/components/PageBackdrop";
 import { getSite } from "@/lib/content";
 import ContactForm from "@/components/ContactForm";
 import { Instagram, YouTube } from "@/components/Icons";
@@ -9,8 +9,9 @@ export const metadata: Metadata = { title: "Contact", description: "Players, spo
 export default async function Contact() {
   const { settings } = await getSite();
   return (
+    <>
+    <PageBackdrop src="/images/photos/crowd-bench.jpg" position="50% 40%" />
     <section className="section page-top contact">
-      <div className="contact__bg" aria-hidden="true"><Image src="/images/photos/crowd-bench.jpg" alt="" fill sizes="100vw" /></div>
       <div className="wrap split split--wide">
         <div>
           <h1 className="display">Contact</h1>
@@ -25,5 +26,6 @@ export default async function Contact() {
         <ContactForm email={settings.email} />
       </div>
     </section>
+    </>
   );
 }

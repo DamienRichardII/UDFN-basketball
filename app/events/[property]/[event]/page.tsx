@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageBackdrop from "@/components/PageBackdrop";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -22,6 +23,8 @@ export default async function EventPage({ params }: Params) {
   const showMatchups = e.matchups.length > 0 && e.matchupsComplete;
 
   return (
+    <>
+    <PageBackdrop src={e.image} blur />
     <section className="section page-top">
       <div className="wrap">
         <Link href={`/events/${p.slug}`} className="back"><span aria-hidden="true">←</span> Back to {p.shortName || p.name}</Link>
@@ -49,5 +52,6 @@ export default async function EventPage({ params }: Params) {
         </div>
       </div>
     </section>
+    </>
   );
 }
