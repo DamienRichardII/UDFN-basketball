@@ -16,8 +16,12 @@ create table if not exists public.site_settings (
   ticket_tailor_widget_url text,
   ticket_tailor_fallback_url text,
   featured_trailer_id text,
+  rulebook_pdf text,
+  rulebook_text text,
   updated_at timestamptz not null default now()
 );
+alter table public.site_settings add column if not exists rulebook_pdf text;
+alter table public.site_settings add column if not exists rulebook_text text;
 
 create table if not exists public.properties (
   slug text primary key,

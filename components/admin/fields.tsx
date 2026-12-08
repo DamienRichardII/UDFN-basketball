@@ -8,7 +8,7 @@ export type Option = { value: string; label: string };
 export type Field = {
   k: string;
   label: string;
-  type?: "text" | "textarea" | "date" | "number" | "select" | "checkbox" | "image" | "url" | "email" | "videos" | "pairs" | "youtube" | "video";
+  type?: "text" | "textarea" | "date" | "number" | "select" | "checkbox" | "image" | "url" | "email" | "videos" | "pairs" | "youtube" | "video" | "pdf";
   options?: Option[];
   hint?: string;
   required?: boolean;
@@ -17,6 +17,7 @@ export type Field = {
   createOnly?: boolean;
   placeholder?: string;
   folder?: string;
+  rows?: number;
 };
 
 const MAX_UPLOAD = 8 * 1024 * 1024;
@@ -140,6 +141,38 @@ export function VideoField({ value, onChange, sb, onPoster, folder = "trailers" 
   );
 }
 
+/** PDF document (the rulebook): upload to Supabase Storage, max 20 MB, with a progress bar. */
+export function PdfField({ value, onChange, sb, folder = "documents" }: { value: string; onChange: (v: string) => void; sb: SupabaseClient; folder?: string }) {
+  const [pct, setPct] = useState<number | null>(null);
+  const [err, setErr] = useState("");
+  const [ok, setOk] = useState("");
+  async function upload(file: File) {
+    setErr(""); setOk("");
+    if (file.type !== "application/pdf") return setErr("Choose a PDF file.");
+    if (file.size > 20 * 1024 * 1024) return setErr("This PDF is over 20 MB. Export it smaller (\u201cReduce file size\u201d in your PDF app).");
+    const path = `${folder}/${Date.now()}-${slugify(file.name.replace(/\.[^.]+$/, "")) || "document"}.pdf`;
+    setPct(0);
+    try { onChange(await uploadWithProgress(sb, path, file, "application/pdf", setPct)); setOk("Uploaded. Press Save changes to put it on the website."); }
+    catch (e) { setErr(`Upload failed: ${(e as Error).message}`); }
+    setPct(null);
+  }
+  return (
+    <div className="adm-image__ctrl">
+      <p className="small">{value ? <>Current file: <a className="link" href={value} target="_blank" rel="noreferrer">open the PDF ↗</a></> : "Using the rulebook PDF that came with the site."}</p>
+      <div className="adm-video__btns">
+        <label className={`btn btn-ghost btn-sm adm-file${pct !== null ? " is-busy" : ""}`}>
+          {pct !== null ? `Uploading… ${pct}%` : "Upload new PDF"}
+          <input type="file" accept="application/pdf" hidden disabled={pct !== null} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) upload(f); }} />
+        </label>
+        {value && <button type="button" className="adm-link" disabled={pct !== null} onClick={() => onChange("")}>Go back to the original PDF</button>}
+      </div>
+      {pct !== null && <div className="adm-progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${pct}%` }} /></div>}
+      {ok && <p className="adm-ok">{ok}</p>}
+      {err && <p className="adm-err">{err}</p>}
+    </div>
+  );
+}
+
 /** List of YouTube videos [{title, youtubeId}] stored as jsonb. */
 export function VideosField({ value, onChange }: { value: Row[]; onChange: (v: Row[]) => void }) {
   const list = Array.isArray(value) ? value : [];
@@ -193,7 +226,7 @@ export function FieldInput({ f, value, onChange, sb, isNew, setField }: { f: Fie
   const common = { id: `f-${f.k}`, required: f.required, disabled, placeholder: f.placeholder };
   let input: React.ReactNode;
   switch (f.type) {
-    case "textarea": input = <textarea {...common} rows={4} value={value ?? ""} onChange={(e) => onChange(e.target.value)} />; break;
+    case "textarea": input = <textarea {...common} rows={f.rows ?? 4} value={value ?? ""} onChange={(e) => onChange(e.target.value)} />; break;
     case "date": input = <input {...common} type="date" value={value ?? ""} onChange={(e) => onChange(e.target.value)} />; break;
     case "number": input = <input {...common} type="number" value={value ?? ""} onChange={(e) => onChange(e.target.value === "" ? null : Number(e.target.value))} />; break;
     case "url": input = <input {...common} type="url" value={value ?? ""} onChange={(e) => onChange(e.target.value)} />; break;
@@ -213,12 +246,13 @@ export function FieldInput({ f, value, onChange, sb, isNew, setField }: { f: Fie
       </label>
     );
     case "image": input = <ImageField value={value ?? ""} onChange={onChange} sb={sb} folder={f.folder} />; break;
+    case "pdf": input = <PdfField value={value ?? ""} onChange={onChange} sb={sb} folder={f.folder} />; break;
     case "video": input = <VideoField value={value ?? ""} onChange={onChange} sb={sb} folder={f.folder} onPoster={setField ? (u) => setField("poster", u) : undefined} />; break;
     case "videos": input = <VideosField value={value ?? []} onChange={onChange} />; break;
     case "pairs": input = <PairsField value={value ?? []} onChange={onChange} />; break;
     default: input = <input {...common} value={value ?? ""} onChange={(e) => onChange(e.target.value)} />;
   }
-  const block = f.type === "image" || f.type === "video" || f.type === "videos" || f.type === "pairs";
+  const block = f.type === "image" || f.type === "pdf" || f.type === "video" || f.type === "videos" || f.type === "pairs";
   return (
     <div className={`adm-field${f.full || block ? " adm-field--full" : ""}`}>
       {block ? <span className="adm-label">{f.label}{f.required && " *"}</span> : <label className="adm-label" htmlFor={`f-${f.k}`}>{f.label}{f.required && " *"}</label>}

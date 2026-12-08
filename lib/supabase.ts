@@ -46,6 +46,7 @@ export async function readFromSupabase(fallback: SiteData, withDrafts: boolean):
       instagram: s.instagram, instagramHandle: s.instagram_handle, youtube: s.youtube, youtubeHandle: s.youtube_handle,
       ticketTailorWidgetUrl: s.ticket_tailor_widget_url, ticketTailorFallbackUrl: s.ticket_tailor_fallback_url,
       featuredTrailerId: s.featured_trailer_id ?? "",
+      rulebookPdf: orUndef(s.rulebook_pdf), rulebookText: orUndef(s.rulebook_text),
     } : fallback.settings,
     properties: properties.map((p) => ({
       slug: p.slug, name: p.name, shortName: orUndef(p.short_name), tagline: p.tagline, short: p.short, intro: p.intro,

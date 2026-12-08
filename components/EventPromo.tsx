@@ -1,21 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { UdfnEvent } from "@/lib/types";
-import { formatDate } from "@/lib/content";
+import { formatDate, startIso } from "@/lib/content";
 import Countdown from "./Countdown";
 import { Arrow } from "./Icons";
-
-/** "2:00 PM – 5:00 PM" on 2026-12-20 → ISO start time in London (GMT in winter, BST in summer). */
-function startIso(e: UdfnEvent): string {
-  const m = e.time.match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);
-  let h = m ? Number(m[1]) % 12 : 12; if (m && m[3].toUpperCase() === "PM") h += 12;
-  const mm = m?.[2] || "00";
-  // London's UTC offset on that day (GMT or BST), resolved by the platform's time zone data.
-  const name = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", timeZoneName: "shortOffset" })
-    .formatToParts(new Date(`${e.date}T12:00:00Z`)).find((p) => p.type === "timeZoneName")?.value || "GMT";
-  const offset = name === "GMT" ? "+00:00" : `+${String(Number(name.replace("GMT", ""))).padStart(2, "0")}:00`;
-  return `${e.date}T${String(h).padStart(2, "0")}:${mm}:00${offset}`;
-}
 
 /** Homepage ticket push for the next event, built around the event's own campaign graphic. */
 export default function EventPromo({ e }: { e: UdfnEvent }) {

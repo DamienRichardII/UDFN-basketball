@@ -196,7 +196,20 @@
       "summary": "An SFAS event on the road to Search For A Star Vol. 3.",
       "image": "/images/events/hunting-grounds-poster.jpg",
       "schedule": "/images/events/hunting-grounds-schedule.jpg",
-      "matchups": [],
+      "matchups": [
+        {
+          "a": "Jordan",
+          "b": "Lanre"
+        },
+        {
+          "a": "Louis",
+          "b": "Ade"
+        },
+        {
+          "a": "Shaq",
+          "b": "Cam"
+        }
+      ],
       "matchupsComplete": false,
       "status": "published",
       "publishedAt": "2026-12-07T17:55:00Z"

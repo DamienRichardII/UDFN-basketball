@@ -605,3 +605,9 @@ main { position: relative; isolation: isolate; }
 .adm-ok { color: #7bd88f; font-size: .85rem; margin: 0; }
 .video__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 640px) { .adm-video { grid-template-columns: 1fr; } .adm-video__preview { width: 100%; } }
+
+/* Event page: schedule graphic + note under matchups */
+.event-schedule { margin-top: 56px; max-width: 560px; }
+.event-schedule img { width: 100%; height: auto; border-radius: var(--radius); }
+.matchups__more { margin: 10px 0 0; }
+.event-info .countdown { margin: 4px 0 20px; }
