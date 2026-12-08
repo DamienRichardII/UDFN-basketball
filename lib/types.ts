@@ -4,6 +4,8 @@ export interface Settings {
   siteName: string; slogan: string; signature: string; email: string;
   instagram: string; instagramHandle: string; youtube: string; youtubeHandle: string;
   ticketTailorWidgetUrl: string; ticketTailorFallbackUrl: string; featuredTrailerId: string;
+  /** Rulebook PDF link and the key points shown on the About page (edited in the admin). */
+  rulebookPdf?: string; rulebookText?: string;
 }
 export interface Property {
   slug: string; name: string; shortName?: string; tagline: string; short: string; intro: string;

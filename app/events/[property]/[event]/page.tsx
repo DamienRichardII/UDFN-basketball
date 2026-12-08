@@ -3,7 +3,8 @@ import PageBackdrop from "@/components/PageBackdrop";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getSite, formatDate } from "@/lib/content";
+import { getSite, formatDate, startIso } from "@/lib/content";
+import Countdown from "@/components/Countdown";
 import { Arrow } from "@/components/Icons";
 
 type Params = { params: Promise<{ property: string; event: string }> };
@@ -20,7 +21,6 @@ export default async function EventPage({ params }: Params) {
   const e = site.events.find((x) => x.slug === event && x.property === property);
   if (!e) notFound();
   const p = site.properties.find((x) => x.slug === e.property)!;
-  const showMatchups = e.matchups.length > 0 && e.matchupsComplete;
 
   return (
     <>
@@ -41,15 +41,23 @@ export default async function EventPage({ params }: Params) {
               <div><dt>Entry</dt><dd>{e.priceLabel}</dd></div>
             </dl>
             <p>{e.summary}</p>
+            <Countdown iso={startIso(e)} />
             <Link href={`/tickets?event=${e.slug}`} className="btn btn-primary btn-lg">{e.ctaLabel} <Arrow /></Link>
-            {showMatchups && (
+            {e.matchups.length > 0 && (
               <div className="matchups">
-                <h2 className="eyebrow-title">Matchups {!e.matchupsComplete && <span className="pill pill--draft">Incomplete</span>}</h2>
+                <h2 className="eyebrow-title">Matchups</h2>
                 <ul>{e.matchups.map((m) => <li key={m.a + m.b}><span>{m.a}</span><em>vs</em><span>{m.b}</span></li>)}</ul>
+                {!e.matchupsComplete && <p className="muted small matchups__more">More matchups to be announced.</p>}
               </div>
             )}
           </div>
         </div>
+        {e.schedule && (
+          <div className="event-schedule">
+            <h2 className="eyebrow-title">Schedule</h2>
+            <Image src={e.schedule} alt={`${e.title} schedule`} width={1400} height={1732} sizes="(max-width: 760px) 100vw, 560px" unoptimized={e.schedule.startsWith("http") && !e.schedule.includes(".supabase.co/")} />
+          </div>
+        )}
       </div>
     </section>
     </>

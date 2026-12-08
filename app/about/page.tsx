@@ -5,19 +5,15 @@ import Link from "next/link";
 import { getSite } from "@/lib/content";
 import { Arrow } from "@/components/Icons";
 import RoadToTheTop from "@/components/RoadToTheTop";
+import { DEFAULT_RULEBOOK_PDF, DEFAULT_RULEBOOK_TEXT, parseRulebook } from "@/lib/rulebook";
 
 export const metadata: Metadata = { title: "About", description: "The UK's 1v1 basketball league, founded in London on 29 September 2024." };
 
-const RULES: [string, string[]][] = [
-  ["Scoring", ["Inside the arc: 2 points. Outside the arc: 3 points. Free throws: 1 point.", "First to 30 wins — no game clock. Games may end on a free throw.", "Halftime when a player reaches 15 points (2-minute break)."]],
-  ["Check-ups & possession", ["Every possession starts with a referee-controlled check-up, both feet behind the three-point line.", "7–10 seconds to shoot or dribble after receiving the ball.", "Coin flip decides the first possession. Rules follow FIBA standards adapted for 1v1."]],
-  ["Dribbles", ["Maximum four dribbles per possession — a fifth is a turnover.", "Once dribbles are used, shoot within five seconds."]],
-  ["Fouls", ["Shooting, and-one and back-to-back non-shooting fouls: 1 free throw.", "Intentional, unsportsmanlike or technical fouls: 1 free throw and the offence keeps the ball.", "Physicality refereed to FIBA 3x3 standards. Basketball trash talk is allowed."]],
-  ["Timeouts", ["Two timeouts per half (60–90 seconds).", "Up to two medical timeouts of five minutes each."]],
-];
-
 export default async function About() {
   const site = await getSite();
+  const parsed = parseRulebook(site.settings.rulebookText || "");
+  const rules = parsed.length ? parsed : parseRulebook(DEFAULT_RULEBOOK_TEXT);
+  const pdf = site.settings.rulebookPdf || DEFAULT_RULEBOOK_PDF;
   return (
     <>
       <PageBackdrop src="/images/photos/sfas-vol1-bench.jpg" position="55% 40%" />
@@ -42,11 +38,11 @@ export default async function About() {
         <div className="wrap">
           <h2 id="rules" className="eyebrow-title">Official 1v1 rules — key points</h2>
           <div className="rules">
-            {RULES.map(([h, items]) => (
+            {rules.map(([h, items]) => (
               <details key={h}><summary>{h}</summary><ul>{items.map((i) => <li key={i}>{i}</li>)}</ul></details>
             ))}
           </div>
-          <a className="btn btn-outline" href="/media/udfn-rulebook.pdf" target="_blank" rel="noopener">Read the full rulebook (PDF) <Arrow /></a>
+          <a className="btn btn-outline" href={pdf} target="_blank" rel="noopener">Read the full rulebook (PDF) <Arrow /></a>
         </div>
       </section>
 

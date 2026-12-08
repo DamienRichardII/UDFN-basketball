@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { browserClient, ADMIN_EMAILS, slugify } from "@/lib/supabaseBrowser";
+import { DEFAULT_RULEBOOK_TEXT } from "@/lib/rulebook";
 import Collection, { friendly } from "./Collection";
 import { FieldInput, type Field, type Row } from "./fields";
 
@@ -462,13 +463,17 @@ function MessagesTab({ sb, onCount }: { sb: SupabaseClient; onCount: (n: number)
 
 /* ---------------- Site & texts ---------------- */
 
-function SettingsForm({ sb, title, fields, intro }: { sb: SupabaseClient; title: string; fields: Field[]; intro?: React.ReactNode }) {
+function SettingsForm({ sb, title, fields, intro, defaults }: { sb: SupabaseClient; title: string; fields: Field[]; intro?: React.ReactNode; defaults?: Row }) {
   const [row, setRow] = useState<Row | null>(null);
   const [msg, setMsg] = useState<{ text: string; err?: boolean } | null>(null);
   const [saving, setSaving] = useState(false);
   useEffect(() => {
     sb.from("site_settings").select("*").eq("id", 1).maybeSingle().then(({ data, error }) => {
-      if (error) setMsg({ text: friendly(error.message), err: true }); else setRow(data ?? { id: 1 });
+      if (error) setMsg({ text: friendly(error.message), err: true }); else {
+        const r: Row = data ?? { id: 1 };
+        for (const [k, v] of Object.entries(defaults ?? {})) if (r[k] == null || r[k] === "") r[k] = v;
+        setRow(r);
+      }
     });
   }, [sb]);
   async function save(e: React.FormEvent) {
@@ -515,6 +520,12 @@ function SiteTab({ sb }: { sb: SupabaseClient }) {
         { k: "ticket_tailor_fallback_url", label: "Ticket Tailor box office link", type: "url", full: true },
         { k: "featured_trailer_id", label: "Featured trailer id (home page)", hint: "The id of a trailer from Games & videos." },
       ]} />
+      <SettingsForm sb={sb} title="Rulebook (About page)" defaults={{ rulebook_text: DEFAULT_RULEBOOK_TEXT }}
+        intro={<p className="muted small adm-intro">The key points under &ldquo;Official 1v1 rules&rdquo; on the About page, and the PDF behind the &ldquo;Read the full rulebook&rdquo; button. In the text, a line starting with <strong>#</strong> is a section title; every line under it is one point.</p>}
+        fields={[
+          { k: "rulebook_pdf", label: "Rulebook PDF", type: "pdf", folder: "documents" },
+          { k: "rulebook_text", label: "Key points shown on the website", type: "textarea", full: true, rows: 18, hint: "Example: “# Scoring” then “- First to 30 wins”. Leave a blank line between sections." },
+        ]} />
       <Collection
         sb={sb} table="properties" pk="slug" title="Property pages" allowNew={false} allowDelete={false}
         order={{ column: "sort_order" }}
