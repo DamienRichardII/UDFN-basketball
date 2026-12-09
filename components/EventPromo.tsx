@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { UdfnEvent } from "@/lib/types";
-import { formatDate, startIso } from "@/lib/content";
+import { formatDate, startIso, endIso } from "@/lib/content";
 import Countdown from "./Countdown";
 import { Arrow } from "./Icons";
 
@@ -27,7 +27,7 @@ export default function EventPromo({ e }: { e: UdfnEvent }) {
             <div><dt>Venue</dt><dd>{e.venue}</dd></div>
             <div><dt>Entry</dt><dd>{e.priceLabel}</dd></div>
           </dl>
-          <Countdown iso={startIso(e)} />
+          <Countdown iso={startIso(e)} end={endIso(e)} />
           <div className="promo__cta">
             <Link href={`/tickets?event=${e.slug}`} className="btn btn-primary btn-lg">{e.ctaLabel} <Arrow /></Link>
             <Link href={`/events/${e.property}/${e.slug}`} className="btn btn-ghost">Event details</Link>

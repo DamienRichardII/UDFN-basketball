@@ -611,3 +611,4 @@ main { position: relative; isolation: isolate; }
 .event-schedule img { width: 100%; height: auto; border-radius: var(--radius); }
 .matchups__more { margin: 10px 0 0; }
 .event-info .countdown { margin: 4px 0 20px; }
+.countdown--live { display: flex; align-items: center; min-height: 0; }
