@@ -3,7 +3,7 @@ import PageBackdrop from "@/components/PageBackdrop";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getSite, formatDate, startIso } from "@/lib/content";
+import { getSite, formatDate, startIso, endIso } from "@/lib/content";
 import Countdown from "@/components/Countdown";
 import { Arrow } from "@/components/Icons";
 
@@ -41,7 +41,7 @@ export default async function EventPage({ params }: Params) {
               <div><dt>Entry</dt><dd>{e.priceLabel}</dd></div>
             </dl>
             <p>{e.summary}</p>
-            <Countdown iso={startIso(e)} />
+            <Countdown iso={startIso(e)} end={endIso(e)} />
             <Link href={`/tickets?event=${e.slug}`} className="btn btn-primary btn-lg">{e.ctaLabel} <Arrow /></Link>
             {e.matchups.length > 0 && (
               <div className="matchups">
